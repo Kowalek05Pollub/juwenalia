@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juwenaliowy przyjaciel – chatbot AI Juwenaliów Politechniki Lubelskiej</title>
+<meta name="description" content="Chatbot AI odpowiadający na pytania o Juwenalia Politechniki Lubelskiej: program, bilety, wejścia, teren, bezpieczeństwo, regulamin i dojazd.">
+<meta name="theme-color" content="#2E1145">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{
+  --p950:#1E0B2E; --p900:#2E1145; --p800:#3D1A53; --p700:#55217A; --p600:#6B2A95; --p500:#8A3DB8; --p300:#CDB2E6; --p100:#F2E9F9; --p50:#FBF8FD;
+  --pink:#D6338A; --pink-soft:#FCE7F2; --ink:#21142E; --muted:#5C5068; --line:#E4D9EE; --surface:#FFFFFF; --bg:#F1EAF6;
+  --red:#B42318; --red-soft:#FEECEB; --amber:#6B4A00; --amber-soft:#FFF4D1; --green:#067647;
+  --radius:16px; --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:16px/1.5 var(--font);color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(900px 520px at 0% 0%,rgba(107,42,149,.22),transparent 60%),radial-gradient(800px 480px at 100% 100%,rgba(214,51,138,.16),transparent 60%)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--p600)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:8px;z-index:9}
+.skip:focus{left:8px}
+
+.app{max-width:780px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--p50);box-shadow:0 0 0 1px var(--line),0 30px 70px -40px rgba(46,17,69,.55)}
+@media (min-width:820px){.app{height:calc(100dvh - 32px);margin:16px auto;border-radius:22px;overflow:hidden}}
+
+/* górny pasek z logo */
+.top{display:flex;align-items:center;gap:12px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));
+  background:linear-gradient(115deg,var(--p900) 0%,#4B1D6B 55%,#8E2A82 100%);color:#fff;position:relative}
+.top::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--pink),#B06AD9)}
+.logo-img{display:block;height:44px;width:auto;flex:none}
+.title{display:grid;gap:1px;flex:1;min-width:0;padding-left:12px;border-left:1px solid rgba(255,255,255,.3)}
+.title .name{font-weight:700;font-size:.95rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title .sub{font-size:.74rem;opacity:.85;display:flex;align-items:center;gap:6px}
+.title .sub b{font-size:.62rem;letter-spacing:.08em;background:#fff;color:var(--p800);border-radius:5px;padding:1px 5px}
+.icon-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn:hover{background:rgba(255,255,255,.22)}
+@media (max-width:400px){.logo-img{height:38px}.title{padding-left:10px}.title .name{font-size:.86rem}.top{gap:9px}.icon-btn{width:34px;height:34px}}
+
+.ai-notice{padding:8px 16px;background:var(--p100);border-bottom:1px solid var(--line);font-size:.82rem;color:var(--ink);box-shadow:inset 3px 0 0 var(--p600)}
+.linklike{border:0;background:none;padding:0;color:var(--p600);text-decoration:underline;font-weight:600}
+.demo-bar{padding:5px 16px;background:var(--amber-soft);color:var(--amber);font-size:.78rem;font-weight:600;border-bottom:1px solid var(--line)}
+@media (max-width:480px){.ai-notice{font-size:.78rem;padding:7px 12px}.demo-bar{font-size:.74rem;padding:5px 12px}}
+
+/* rozmowa */
+.log{flex:1;overflow-y:auto;padding:18px 14px 8px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;overscroll-behavior:contain}
+.msg{display:flex;gap:9px;max-width:100%;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.msg.user{justify-content:flex-end}
+.avatar{flex:none;width:30px;height:30px;border-radius:50%;background:var(--p700);display:grid;place-items:center;color:#fff;font:700 .66rem var(--font);margin-top:20px}
+.col{display:grid;gap:7px;min-width:0;max-width:min(88%,560px)}
+.who{font-size:.72rem;font-weight:600;color:var(--muted)}
+.bubble{padding:10px 14px;border-radius:var(--radius);word-wrap:break-word;overflow-wrap:anywhere}
+.bot .bubble{background:var(--surface);border:1px solid var(--line);border-top-left-radius:5px}
+.user .bubble{background:var(--p700);color:#fff;border-bottom-right-radius:5px;white-space:pre-wrap}
+.bubble p{margin:0 0 6px}.bubble p:last-child{margin-bottom:0}
+.bubble ul{margin:4px 0 8px;padding-left:1.15em}.bubble li{margin:2px 0}
+.bubble strong{font-weight:700;color:var(--p800)}
+.user .bubble strong{color:#fff}
+.msg.sos .bubble{border:2px solid var(--red);background:var(--red-soft)}
+.msg.sos .bubble strong{color:var(--red)}
+.call{display:inline-flex;align-items:center;gap:8px;justify-self:start;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:12px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;text-decoration:none;padding:6px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--p700)}
+.links a::after{content:"↗";font-size:.8em;opacity:.7}
+.links a:hover{border-color:var(--p500);background:var(--p100)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--p300);background:var(--surface);color:var(--p700);border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:600;line-height:1.25}
+.chip:hover{background:var(--p700);border-color:var(--p700);color:#fff}
+/* kafelki kategorii na ekranie powitalnym */
+.chips.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chip.tile{display:flex;align-items:center;gap:8px;text-align:left;border-radius:12px;border:1px solid var(--line);padding:10px 12px;color:var(--ink);font-weight:600;box-shadow:0 1px 0 rgba(46,17,69,.05)}
+.chip.tile:hover{background:var(--p100);border-color:var(--p500);color:var(--p800)}
+.chip.tile .ico{font-size:1.1rem;line-height:1}
+@media (max-width:420px){.chips.tiles{grid-template-columns:1fr 1fr;gap:6px}.chip.tile{padding:9px 10px;font-size:.84rem;gap:6px}}
+.map{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.map img{display:block;width:100%;height:auto}
+.map figcaption{font-size:.78rem;color:var(--muted);padding:6px 10px;background:var(--p50)}
+.img-error{font-size:.85rem;color:var(--red)}
+.fb{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--muted)}
+.fb button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:2px 8px;font-size:.9rem;line-height:1.4}
+.fb button[aria-pressed="true"]{background:var(--p100);border-color:var(--p600)}
+.fb .thx{color:var(--green);font-weight:600}
+.typing .bubble{display:flex;gap:5px;align-items:center;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--p500);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+/* odpowiedź pisana słowo po słowie */
+.bubble.streaming{cursor:pointer}
+.bubble.streaming>p:last-child::after,.bubble.streaming>ul:last-child>li:last-child::after{content:"";display:inline-block;width:7px;height:1em;margin-left:3px;vertical-align:-2px;border-radius:2px;background:var(--p500);animation:caret .9s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.appear{animation:pop .3s ease both}
+
+/* ekran startowy (US_001) */
+.start{margin:auto 0;display:grid;gap:16px;justify-items:center;text-align:center;padding:24px 18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;max-width:560px;align-self:center;width:100%}
+.start::before{content:"";width:48px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--p600),var(--pink))}
+.start h2{margin:0;font-size:clamp(1.5rem,5.2vw,2rem);font-weight:800;letter-spacing:-.015em;line-height:1.15;color:var(--p800)}
+.start .lead{margin:0;max-width:44ch;color:var(--ink);font-size:1.02rem}
+.btn-start{border:0;border-radius:12px;padding:12px 32px;font-weight:700;font-size:1.02rem;color:#fff;background:linear-gradient(115deg,var(--p700),#8E2A82);box-shadow:0 8px 20px -10px rgba(85,33,122,.9)}
+.btn-start:hover{filter:brightness(1.08)}
+.start .disclosure{margin:0;max-width:48ch;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+
+/* pole wiadomości */
+.composer{display:flex;gap:8px;padding:10px 12px;background:var(--surface);border-top:1px solid var(--line)}
+.composer input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--p50);border-radius:12px;padding:11px 14px;font-size:1rem}
+.composer input:focus{border-color:var(--p600);outline:none;box-shadow:0 0 0 3px rgba(107,42,149,.2)}
+.composer input:disabled{opacity:.6}
+.send{flex:none;width:48px;border:0;border-radius:12px;background:var(--p700);color:#fff;display:grid;place-items:center}
+.send svg{width:20px;height:20px}
+.send:hover{background:var(--p600)}
+.send:disabled{opacity:.4;cursor:default}
+.foot{padding:7px 14px max(9px,env(safe-area-inset-bottom));background:var(--surface);font-size:.74rem;color:var(--muted);text-align:center;line-height:1.6}
+.foot button{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font-size:inherit}
+.foot a{color:var(--red);font-weight:700}
+
+/* okna dialogowe */
+dialog{border:0;border-radius:18px;padding:0;width:min(720px,94vw);max-height:88dvh;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px -20px rgba(30,11,46,.6)}
+dialog::backdrop{background:rgba(30,11,46,.5)}
+.dlg-head{display:flex;align-items:center;gap:10px;padding:14px 18px;background:linear-gradient(115deg,var(--p900),#4B1D6B 60%,#8E2A82);color:#fff;position:sticky;top:0;z-index:1}
+.dlg-head h2{margin:0;font-size:1.05rem;flex:1}
+.dlg-head button{border:1px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:10px;padding:4px 10px;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 0}
+.tabs button{border:1px solid var(--line);background:var(--p50);border-radius:999px;padding:5px 12px;font-size:.84rem;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--p700);border-color:var(--p700);color:#fff}
+.dlg-body{padding:14px 18px 20px;overflow-y:auto;max-height:calc(88dvh - 110px);font-size:.92rem}
+.dlg-body h3{font-size:1rem;margin:16px 0 6px;color:var(--p800)}.dlg-body h3:first-child{margin-top:4px}
+.dlg-body p,.dlg-body li{margin:0 0 6px}.dlg-body ul{padding-left:1.2em;margin:0 0 8px}
+.nojs{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#FFF4E5;border:1px solid #F0B46A;color:#5A3300;font-size:.88rem;text-align:left}
+.keyform{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.keyform input{padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:8px;font:inherit}
+.dlg-body .note{background:var(--p100);border-radius:10px;padding:8px 12px;font-size:.85rem}
+.ph{background:var(--amber-soft);color:var(--amber);border-radius:4px;padding:0 3px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0 12px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--p50)}
+.stat b{display:block;font-size:1.5rem;font-weight:800;color:var(--p800)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:8px;align-items:center;font-size:.84rem}
+.bar i{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--p600),var(--pink));display:block}
+.btn{border:1.5px solid var(--p700);background:var(--p700);color:#fff;border-radius:10px;padding:7px 14px;font-weight:600}
+.btn.ghost{background:none;color:var(--p700)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#q">Przejdź do pola wiadomości</a>
+<div class="app">
+  <header class="top">
+    <img class="logo-img" src="logo-juwenalia-biale.png" alt="Juwenalia Lublin" width="95" height="44">
+    <div class="title"><span class="name">Juwenaliowy przyjaciel</span><span class="sub"><b>AI</b>Chatbot Juwenaliów PL</span></div>
+    <button type="button" class="icon-btn" id="btnNew" aria-label="Rozpocznij nową rozmowę" title="Nowa rozmowa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    <button type="button" class="icon-btn" data-open="ai" aria-label="Informacje o chatbocie AI, prywatność i dostępność" title="Informacje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>
+  </header>
+
+  <div class="ai-notice" role="note"><strong>Rozmawiasz z chatbotem AI, nie z człowiekiem.</strong> Może popełniać błędy – ważne informacje sprawdzaj w oficjalnych kanałach organizatora. <button type="button" class="linklike" data-open="ai">Jak to działa?</button></div>
+  <div class="demo-bar" id="demoBar" hidden>Wersja szkoleniowa: dane (daty, artyści, ceny, linki) są przykładowe i nie są prawdziwe.</div>
+
+  <main id="log" class="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Rozmowa z chatbotem AI">
+    <section class="start" id="startCard" aria-labelledby="startTitle">
+      <h2 id="startTitle">Wszystko o Juwenaliach PL</h2>
+      <p class="lead">Cześć! Podam Ci najważniejsze informacje dotyczące Juwenaliów Politechniki Lubelskiej. Masz pytania o program, bilety, wejście, datę, mapę terenu czy regulamin? Zadaj je.</p>
+      <button type="button" class="btn-start" id="startBtn">Rozpocznij</button>
+      <p class="nojs" id="noJs" role="alert"><b>Przycisk nie reaguje?</b> Przeglądarka nie wczytała plików chatbota (app.js, bot.js, baza-wiedzy.js). Najpierw <b>rozpakuj cały plik zip</b> (Windows: prawy przycisk → „Wyodrębnij wszystkie”), a potem otwórz <code>index.html</code> z rozpakowanego folderu <code>public</code>.</p>
+      <p class="disclosure">Chatbot AI może popełniać błędy – wiążące są regulamin i oficjalne komunikaty. Nie podawaj danych osobowych. W nagłym wypadku dzwoń pod 112. Nie zapisujemy treści rozmowy. <button type="button" class="linklike" data-open="privacy">Prywatność</button></p>
+    </section>
+  </main>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <label for="q" class="sr-only">Twoja wiadomość do chatbota AI</label>
+    <input id="q" type="text" maxlength="500" placeholder="Najpierw kliknij „Rozpocznij”" disabled enterkeyhint="send">
+    <button type="submit" class="send" id="send" aria-label="Wyślij wiadomość" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z"/></svg></button>
+  </form>
+  <footer class="foot">
+    Chatbot AI może się mylić · Nie podawaj danych osobowych · Nagły wypadek: <a href="tel:112">112</a><br>
+    <button type="button" data-open="ai">O chatbocie AI</button> · <button type="button" data-open="privacy">Prywatność</button> · <button type="button" data-open="rules">Zasady</button> · <a href="regulamin.html" target="_blank" rel="noopener" style="color:inherit;font-weight:400">Regulamin imprezy</a> · <button type="button" data-open="a11y">Deklaracja dostępności</button> · <button type="button" id="btnPanel">Panel organizatora</button>
+  </footer>
+</div>
+
+<!-- ===== Informacje prawne ===== -->
+<dialog id="info" aria-labelledby="infoTitle">
+  <div class="dlg-head"><h2 id="infoTitle">Informacje o chatbocie</h2><button type="button" data-close>Zamknij</button></div>
+  <div class="tabs" role="tablist" aria-label="Sekcje informacji">
+    <button type="button" role="tab" data-tab="ai" aria-selected="true">Chatbot AI</button>
+    <button type="button" role="tab" data-tab="privacy" aria-selected="false">Prywatność (RODO)</button>
+    <button type="button" role="tab" data-tab="rules" aria-selected="false">Zasady korzystania</button>
+    <button type="button" role="tab" data-tab="a11y" aria-selected="false">Deklaracja dostępności</button>
+  </div>
+  <div class="dlg-body">
+    <section data-sec="ai" role="tabpanel">
+      <h3>To jest system sztucznej inteligencji, nie człowiek</h3>
+      <p><b>Juwenaliowy przyjaciel</b> to chatbot AI – program, który automatycznie odpowiada na pytania o Juwenalia Politechniki Lubelskiej. Informujemy o tym od pierwszej wiadomości, zgodnie z zasadą przejrzystości z art. 50 ust. 1 rozporządzenia (UE) 2024/1689 (AI Act).</p>
+      <h3>Jak działa</h3>
+      <ul>
+        <li>Rozpoznaje temat pytania (intencję) i ważne informacje (np. dzień, nazwę artysty, rodzaj biletu).</li>
+        <li>Odpowiedzi bierze <b>wyłącznie z bazy wiedzy</b> przygotowanej przez organizatorów. Nie przeszukuje internetu i nie wymyśla faktów – gdy czegoś nie wie, mówi to i odsyła do oficjalnych kanałów albo do ludzi.</li>
+        <li>Pokazuje tylko linki z zatwierdzonej listy organizatorów.</li>
+        <li>Baza wiedzy zaktualizowana: <span data-kb="meta.aktualizacjaDanych"></span>.</li>
+      </ul>
+      <h3>Ograniczenia – chatbot może popełniać błędy</h3>
+      <ul>
+        <li>Może źle zrozumieć pytanie albo podać nieaktualną informację. Ważne sprawy sprawdzaj w oficjalnych kanałach.</li>
+        <li>Wiążące są regulamin imprezy i komunikaty organizatora, nie odpowiedzi chatbota.</li>
+        <li>Nie udziela porad medycznych ani prawnych. <b>W nagłym wypadku dzwoń pod 112.</b></li>
+        <li>W każdej chwili możesz poprosić o kontakt z człowiekiem – napisz „chcę rozmawiać z człowiekiem”.</li>
+      </ul>
+    </section>
+    <section data-sec="privacy" role="tabpanel" hidden>
+      <h3>Administrator danych</h3>
+      <p><span data-kb="meta.administrator" class="ph"></span>. Inspektor Ochrony Danych: <span data-kb="meta.kontaktIOD" class="ph"></span>.</p>
+      <h3>Co dzieje się z Twoją rozmową</h3>
+      <ul>
+        <li data-tryb="lokalny">Wiadomości są przetwarzane <b>tylko w Twojej przeglądarce</b>. Chatbot nie wysyła ich na żaden serwer.</li>
+        <li data-tryb="serwer" hidden>Twoja wiadomość jest wysyłana do serwera chatbota (Netlify Functions) <b>wyłącznie po to, żeby przygotować odpowiedź</b>. Serwer <b>nie zapisuje treści wiadomości</b>. Jeśli serwer nie odpowie, bot działa dalej w Twojej przeglądarce. <span class="ph">[DO UZUPEŁNIENIA: region serwera funkcji (domyślnie USA) i podstawa przekazania danych poza EOG]</span></li>
+        <li>Nie zapisujemy rozmowy na Twoim urządzeniu (brak plików cookies i pamięci przeglądarki). Po odświeżeniu lub zamknięciu strony rozmowa znika.</li>
+        <li>Strona nie korzysta z zewnętrznych czcionek, skryptów analitycznych ani reklamowych.</li>
+        <li id="analyticsOff">Ta wersja nie wysyła żadnych statystyk.</li>
+        <li id="analyticsOn" hidden>Organizatorzy zbierają anonimowe statystyki: temat pytania, słowa kluczowe ze słownika bota i ocenę 👍/👎 – <b>bez treści wiadomości</b> i bez identyfikatorów. Cel: poprawa asystenta. Podstawa prawna: <span class="ph">[DO UZUPEŁNIENIA, np. art. 6 ust. 1 lit. f RODO]</span>.</li>
+        <li>Serwer, na którym działa strona, może zapisywać techniczne logi (np. adres IP, czas wejścia): <span class="ph">[DO UZUPEŁNIENIA: dostawca hostingu, np. GitHub Pages lub Netlify, okres przechowywania, przekazywanie danych poza EOG]</span>.</li>
+      </ul>
+      <h3>Prosimy</h3>
+      <p>Nie wpisuj w czacie danych osobowych (nazwiska, numeru telefonu, PESEL, numeru biletu) ani informacji o zdrowiu. Chatbot ich nie potrzebuje.</p>
+      <h3>Twoje prawa</h3>
+      <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i sprzeciwu, a także prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</p>
+      <h3>Linki zewnętrzne</h3>
+      <p>Po kliknięciu linku (np. do sprzedaży biletów) obowiązują zasady prywatności danej strony.</p>
+    </section>
+    <section data-sec="rules" role="tabpanel" hidden>
+      <h3>Zasady korzystania z chatbota</h3>
+      <ul>
+        <li>Chatbot ma charakter informacyjny. Nie zastępuje regulaminu imprezy ani kontaktu z organizatorem.</li>
+        <li>Nie wpisuj treści bezprawnych, obraźliwych ani prób wyłudzenia informacji. Chatbot nie odpowie agresją, a przy powtarzających się zaczepkach poda kontakt do organizatorów.</li>
+        <li>Chatbot nie potwierdza informacji, których organizator oficjalnie nie ogłosił (np. nieujawnionych artystów).</li>
+        <li>Sprawy wymagające decyzji człowieka (reklamacje, zwroty, wyjątki od regulaminu) chatbot przekazuje organizatorom.</li>
+        <li>Logo Juwenaliów Lublin należy do organizatorów (Samorząd Studencki Politechniki Lubelskiej) i jest użyte za ich wiedzą <span class="ph">[DO POTWIERDZENIA: zgoda na użycie logo]</span>. Pozostałe grafiki są autorskie.</li>
+      </ul>
+      <p class="note">Organizator może zmieniać te zasady. Aktualna wersja jest zawsze dostępna w tym oknie.</p>
+    </section>
+    <section data-sec="a11y" role="tabpanel" hidden>
+      <h3>Deklaracja dostępności (szablon do uzupełnienia)</h3>
+      <p><span class="ph">[Nazwa podmiotu]</span> zobowiązuje się zapewnić dostępność cyfrową chatbota „Juwenaliowy przyjaciel” zgodnie z ustawą z dnia 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych.</p>
+      <ul>
+        <li>Data publikacji: <span data-kb="meta.dataPublikacji" class="ph"></span>. Data ostatniej aktualizacji: <span data-kb="meta.aktualizacjaDanych"></span>.</li>
+        <li>Status: <b>częściowo zgodna</b> z załącznikiem do ustawy (WCAG 2.1 AA) – <span class="ph">[DO POTWIERDZENIA po audycie]</span>.</li>
+        <li>Zapewnione: obsługa klawiaturą, etykiety pól, ogłaszanie nowych wiadomości czytnikom ekranu, tekstowa wersja mapy, kontrast tekstu i ograniczenie animacji zgodnie z ustawieniami systemu.</li>
+        <li>Treści niedostępne: <span class="ph">[DO UZUPEŁNIENIA, np. mapa graficzna jest uproszczona – pełny opis dostępny w wersji tekstowej]</span>.</li>
+        <li>Deklarację sporządzono na podstawie samooceny <span class="ph">[data]</span>.</li>
+      </ul>
+      <h3>Informacje zwrotne i kontakt</h3>
+      <p>Koordynator do spraw dostępności: <span data-kb="meta.koordynatorDostepnosci" class="ph"></span>.</p>
+      <h3>Procedura wnioskowo-skargowa</h3>
+      <p>Każdy ma prawo zażądać zapewnienia dostępności cyfrowej strony lub jej elementu albo zapewnienia dostępu alternatywnego. Żądanie powinno zawierać dane osoby zgłaszającej, wskazanie strony lub elementu oraz sposób kontaktu. Podmiot publiczny realizuje żądanie niezwłocznie, nie później niż w ciągu 7 dni; jeśli to niemożliwe, informuje o terminie (nie dłuższym niż 2 miesiące). Po odmowie można złożyć skargę, a następnie wniosek do Rzecznika Praw Obywatelskich.</p>
+    </section>
+  </div>
+</dialog>
+
+<!-- ===== Panel organizatora (US_027, US_021) ===== -->
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div class="dlg-head"><h2 id="panelTitle">Panel organizatora (wersja demonstracyjna)</h2><button type="button" data-close>Zamknij</button></div>
+  <div class="dlg-body" id="panelBody"></div>
+</dialog>
+
+<script src="baza-wiedzy.js"></script>
+<script src="bot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

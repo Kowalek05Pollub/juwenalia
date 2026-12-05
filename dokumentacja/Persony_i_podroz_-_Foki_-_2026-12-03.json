@@ -1,0 +1,226 @@
+{
+ "app": "warsztat-podroz-persony",
+ "version": 1,
+ "savedAt": "2026-12-03T11:30:00Z",
+ "team": "Foki ",
+ "bot": "Juwenaliowy przyjaciel",
+ "state": {
+  "team": "Foki ",
+  "members": "Jakub Kowalczuk, Katarzyna Kuczyńska",
+  "bot": "Juwenaliowy przyjaciel",
+  "p1": {
+   "name": "Kuba",
+   "age": "22",
+   "role": "Pan inżynier, student",
+   "goals": [
+    "W kilka minut zdecydować, czy i kiedy iść na Juwenalia ze znajomymi – bez przekopywania social mediów",
+    "Wiedzieć, o której gra jego ulubiony artysta, żeby do tej pory nadrobić projekty na uczelnię",
+    "Kupić bilet bezpiecznie i nie stracić pieniędzy na oszustwie"
+   ],
+   "fears": "Że nie dowie się na czas, kto zagra, i przegapi ogłoszenie line-upu – albo że odpowiedź od organizatorów przyjdzie po kilku godzinach, gdy będzie już za późno na decyzję.",
+   "context": "wieczorem czy popołudniu, na uczelni i poza nią, na telefonie oraz na stronie internetowej ",
+   "exp": "Instagram, facebook, tiktok, strona internetowa/strona ebilet, ",
+   "detail": "",
+   "basis": "Rozmowa z prawdziwymi osobami z najbliższego otoczenia które uczęszczały na imprezy masowe. Obserwacje z social mediów imprez masowych oraz rozmowy z organizatorami. ",
+   "m1": "Student szukający wrażeń na weekend, rozluźnienia od codziennych obowiązków wraz ze swoimi znajomymi.  ",
+   "m2": "Muszę zdecydować czy mam ochotę iść na aktualny balet. ",
+   "m3": "Moją uwagę przyciągają treści związane z koncertami, imprezami masowymi, głośną muzyką, studenckim życiem, wydarzeniami, które pozwolą mi powiększyć kontakty na dzielni ",
+   "m4": "Uważam się za pracowitą osobę, która raz na jakiś czas chciałaby odpocząć od rzeczywistości. Moje życie jest na tyle przyjemne, że jedynie \"specjalne\" imprezy są dla mnie ochotą do zabawy. Na zewnątrz pokazuje tylko tą weselszą stronę siebie nie zwracającą uwagi na złych aspektach życia, zaś w środku pozostaje ta smutniejsza oraz cięższa strona mnie. ",
+   "m5": "Mój typowy dzień zaczyna się od dnia na uczelni, między zajęciami zajmuję się pracą, a pod koniec dnia swój wolny czas spędzam na przeglądaniu newsów ze świata muzycznego. Moim nawykiem jest zakładanie słuchawek w każdym momencie by być na bieżąco z nowymi utworami.  Moim mankamentem jest odkładanie bieżących zadań z uczelni na ostatnią chwilę na rzecz newsów muzycznych. Jednak pod wpływem presji czasu i dobrej muzyki jestem wstanie nadrobić wszystko w jeden wieczór. ",
+   "m6": "W głębi duszy wierzę, że muzyka łączy wszystkich, z każdego pokolenia, z każdego zawodu. Niestety cierpię z powodu atakowania się ze względu na inny gust muzyczny. Osobiście unikam tego jak ognia. Tęsknie za swobodnym wyrażaniem swojej osoby poprzez swój ulubiony gatunek muzyczny. Teraz większość osób boi się tego robić. Chciałbym być w przyszłości menadżerem zespołu muzycznego, ostatecznie móc samemu organizować takie koncerty z popularnymi zespołami/ artystami. ",
+   "m7": "Głosy mnie wspierają, znajomi i rodzina zachęcają mnie do spędzenia czasu wolnego w ten sposób ponieważ wiedzą jaka rolę pełni dla mnie w życiu muzyka oraz uważają to za ciekawą formę spędzenia czasu wolnego"
+  },
+  "p2": {
+   "name": "Ania",
+   "age": "35",
+   "role": "mieszkanka ulicy Wapiennej",
+   "goals": [
+    "Spokojnie zaplanować wieczory z córką w dni Juwenaliów (drzemka, sen, przygotowanie na hałas)",
+    "Dojechać do pracy i wrócić do domu bez korków i szukania objazdów",
+    "Wiedzieć z wyprzedzeniem, kiedy będzie głośno, a kiedy wróci cisza"
+   ],
+   "fears": "Że hałas po koncertach obudzi córkę albo że nie wjedzie autem na ul. Wapienną, bo ulica będzie zamknięta – a dowie się o tym dopiero na miejscu.",
+   "context": "Po pracy (po 15:00) i wieczorem, w domu, na telefonie; szuka informacji kilka dni przed imprezą i rano w dniu imprezy",
+   "exp": "Facebook, komunikaty Miasta Lublin, grupy osiedlowe, rozkład jazdy ZTM",
+   "detail": "",
+   "basis": "[DO UZUPEŁNIENIA: na czym opieracie personę Ani – np. rozmowa z mieszkańcem okolicy kampusu, komentarze mieszkańców pod postami o Juwenaliach]",
+   "m1": "Pracuję w korporacji, razem z mężem wychowuję córkę. Jestem spełniona zawodowo i emocjonalnie - mam wszystko, czego potrzebuję w życiu. Kocham festiwale.\n",
+   "m2": "Muszę znaleźć odpowiednią opiekę dla córki oraz przygotować ją na hałas czy nieprzyjemne sytuacje, które mogą zachodzić w okolicy domu podczas wydarzenia.",
+   "m3": "Uwielbiam literaturę klasyczną oraz sztukę. Od dziecka gram na gitarze, co wywołało we mnie również pasję do muzyki. Aby się zrelaksować, lubię wziąć gorącą kąpiel i puścić moją ulubioną piosenkę na winylu.",
+   "m4": "Jestem spełniona życiowo, ale czasem brakuje mi braku zobowiązań i czasów młodości, kiedy na wszystko znalazł się czas, a wspólne wyjścia z przyjaciółkami były codziennością.",
+   "m5": "Moje dni są bardzo regularne - pracuję od 7:00 do 15:00, odbieram córkę z przedszkola, gotuję obiad i do końca dnia staram się poświęcić jak najwięcej czasu mojej rodzinie. Ostatnio zaczęłam chodzić na siłownię, aby zrobić coś dla siebie. W tle zawsze towarzyszy mi ciekawy podcast czy playlista z najnowszymi hitami.\n",
+   "m6": "Poczucie sensu daje mi rodzinne ciepło, moi przyjaciele oraz każdego rodzaju sztuka. Pomimo spełnienia w dwóch pierwszych aspektach, czasem brakuje mi kontemplowania czasu poprzez rozwój artystyczny czy otaczanie się w miejscach przepełnionych kulturą.",
+   "m7": "Głosy zewnętrzne są bardzo wspierające - gdy chcę spędzić czas wolny w mój ulubiony sposób, zawsze znajdę osobę, która oferuje mi pomoc w odciążeniu mnie od codziennych obowiązków. Czasem to do mnie nie dociera, ponieważ najlepiej zrobiłabym wszystko sama i po swojemu. Pomimo tego takie sytuacje uświadamiają mnie, że czasem potrzebuję odpuścić.",
+   "needs": [
+    "informacji o zmianie ruchu drogowego w okolicy domu",
+    "informacji, o której godzinie skończą się koncerty",
+    "informacji, kiedy będą głośne próby akustyczne",
+    "kontaktu, pod którym zgłosi problem przy swojej posesji"
+   ],
+   "conflict": "Kuba chce szybkich odpowiedzi o programie, biletach i zabawie, Ania – informacji o utrudnieniach i ciszy. Informacje dla mieszkańców nie mogą zaśmiecać odpowiedzi dla Kuby: pojawiają się tylko na pytanie albo w osobnej kategorii „Dla mieszkańców”. W drugą stronę: godziny końca koncertów i prób Ania dostaje dokładnie i bez imprezowego tonu skierowanego do studentów."
+  },
+  "pr": {
+   "start": "Potrzebujemy bota który będzie odpowiadał na wiadomości ",
+   "whys": [
+    "Bo ludzie pytają o najprostsze informacje o Juwenalia",
+    "Bo na social mediach informację szybko giną w gąszczu postów, relacji i algorytmów, przez co znalezienie konkretnej informacji może być trudne",
+    "Bo ludzie są zabiegani i nie mają czasu sprawdzać dokładnie social mediów dlatego wolą pisać wiadomości i oczekiwać na odpowiedź. ",
+    "Bo przed samym wydarzeniem liczba wiadomości rośnie, a organizatorzy nie nadążają z odpowiedziami. Uczestnicy oczekują na wiadomość zamiast dostać odpowiedź w kilka sekund. "
+   ],
+   "problem": "Organizatorzy tracą czas przed imprezą i w jej trakcie, ponieważ studenci, którzy nie mogą szybko znaleźć informacji, masowo piszą wiadomości prywatne. Na co dzień to kilkadziesiąt wiadomości dziennie, a w tygodniu przed imprezą ok. 200 dziennie – organizatorzy nie nadążają z odpowiedziami, a uczestnicy są sfrustrowani wielogodzinnym czekaniem. Wiemy to z własnego doświadczenia oraz z komentarzy i ruchu na profilach Juwenaliów."
+  },
+  "goal": {
+   "s": "Zautomatyzować odpowiedzi na najczęściej zadawane pytania z wiadomości prywatnych",
+   "m": "Liczba wiadomości prywatnych o Juwenaliach PL otrzymywanych dziennie na profilach Juwenaliów i Samorządu Studenckiego (źródło: skrzynki odbiorcze Instagrama i Facebooka, liczone przez Samorząd)",
+   "a": "Programiści wraz z Samorządem Studenckim",
+   "r": "Z ok. 200 do 100 wiadomości dziennie w tygodniu przed imprezą",
+   "t": "Do zakończenia tegorocznych Juwenaliów; raport co tydzień przed imprezą i codziennie w jej trakcie"
+  },
+  "nsm": {
+   "metric": "Tygodniowa liczba zapytań od studentów pomyślnie rozwiązanych przez chatbota",
+   "inputs": [
+    "Odsetek najczęstszych zapytań, które obejmuje baza",
+    "Tygodniowa liczba unikalnych użytkowników rozpoczynających konwersację z chatbotem"
+   ]
+  },
+  "j": {
+   "scenario": "Kuba jest w ostatnim czasie zabiegany i nie ma czasu sprawdzić podstawowych informacji jeśli chodzi o Juwenalia Politechniki Lubelskiej w najbliższych dniach. Nie ma on możliwości być aktualnie z social mediami tej imprezy, więc wszystkie informacje które były wrzucane kilka dni temu mogą stać się nieaktualne.  Chciałby dowiedzieć się tego wszystkiego w kilka minut zamiast spędzać kilka godzin na dowiedzeniu się gdzie, co, kiedy, dla kogo i dlaczego. Informacje w chatbocie aktualizuje wyznaczona osoba z Samorządu Studenckiego: przed imprezą raz w tygodniu, a w dni imprezy codziennie rano i po każdej zmianie programu (np. przesunięciu koncertu). Data ostatniej aktualizacji jest widoczna w odpowiedziach chatbota.",
+   "mode": "tobe",
+   "asis": {
+    "stages": [
+     {
+      "n": "Brak czasu ",
+      "d": "Przeszukuje najważniejsze social media imprezy( Instagram, Tik-Tok, Facebook)",
+      "tp": "social media",
+      "th": "\"Czemu nie ma nigdzie spisu najważniejszych informacji imprezy?\"",
+      "e": "-1",
+      "op": "Spisu najważniejszych AKTUALNYCH informacji w łatwo dostępnym miejscu "
+     },
+     {
+      "n": "Rezygnacja z poszukiwań ",
+      "d": "Poddaje się ręcznemu poszukiwaniu osi czasu i piszę wiadomość prywatną do osób powiązanych z wydarzeniem (social media Juwenaliów, social media Samorządu Studenckiego)",
+      "tp": "social media",
+      "th": "\"Nie chce więcej tracić czasu na scrollowanie, wolę napisać do nich. Oni powinni wiedzieć najlepiej i będzie to szybsze.\"",
+      "e": "0",
+      "op": "Łatwo dostępny ekran powitalny na stronie głównej imprezy z sugerowanymi odpowiedziami na najczęściej zadawane pytania. "
+     },
+     {
+      "n": "Frustrujące oczekiwanie na odpowiedź ",
+      "d": "Wraca do swojej codzienności, lecz co jakiś czas zerka na ekran telefonu sprawdzając, czy żadna z osób nie odpisała na jego pytania",
+      "tp": "telefon",
+      "th": "\"Ile można czekać na odpowiedź na najprostsze pytania!!!??? Impreza za chwilę, a ja nic nie wiem.\"",
+      "e": "-2",
+      "op": "Natychmiastowej obsługi, narzędzia które eliminuje ręczne odpisywanie przez zajętych ważniejszymi sprawami organizatorów."
+     },
+     {
+      "n": "Otrzymanie opóźnionej odpowiedzi ",
+      "d": "Po kilku godzinach otrzymuje on odpowiedź od organizatora. ",
+      "tp": "social media",
+      "th": "\"Całkiem fajnie że odpisali. Szkoda tylko że tyle na to czekałem. Nie mam zbytnio ochoty przez to iść na tą imprezę. Zmęczyło mnie to strasznie.\" ",
+      "e": "0",
+      "op": "Skrócenia całego procesu z kilku godzinowego oczekiwania do kilku sekund bez konieczności angażowania się drugiej osoby"
+     }
+    ]
+   },
+   "tobe": {
+    "stages": [
+     {
+      "n": "znalezienie chatbota",
+      "d": "Widzi na Instagramie Juwenaliów post z linkiem i kodem QR do chatbota",
+      "tp": "social media",
+      "th": "„Zamiast scrollować, zapytam od razu”",
+      "e": "0",
+      "op": "Jedno miejsce z aktualnymi informacjami zamiast przeszukiwania postów"
+     },
+     {
+      "n": "pytanie o program",
+      "d": "Pyta: „O której gra Mata?”. Chatbot odpowiada: sobota 15 maja, 20:20, Scena Główna",
+      "tp": "chatbot",
+      "th": "„Super, do 20:00 zdążę skończyć projekt”",
+      "e": "1",
+      "op": "Godzina występu w kilka sekund – Kuba planuje wieczór i naukę"
+     },
+     {
+      "n": "pytanie o regulamin",
+      "d": "Pyta: „Czy mogę wnieść plecak?”. Chatbot: nie – plecaki są zakazane (§ 5 ust. 1 pkt 7), nie ma szatni, można wziąć nerkę do A4",
+      "tp": "chatbot",
+      "th": "„Dobrze, że wiem przed wyjściem, a nie na bramce”",
+      "e": "1",
+      "op": "Brak niespodzianek przy bramce – odpowiedź z podstawą w regulaminie"
+     },
+     {
+      "n": "chatbot czegoś nie wie",
+      "d": "Pyta: „Kto zagra na zakończenie w sobotę?”. Chatbot mówi wprost, że ten występ nie jest jeszcze ogłoszony, i podaje, kiedy i gdzie organizator ogłosi resztę line-upu",
+      "tp": "chatbot",
+      "th": "„Szkoda, ale przynajmniej wiem, kiedy i gdzie patrzeć”",
+      "e": "0",
+      "op": "Uczciwa odpowiedź zamiast plotki – Kuba wie, kiedy wrócić po informację"
+     },
+     {
+      "n": "decyzja",
+      "d": "Kupuje karnet przez link z czatu do oficjalnej bileterii, umawia się ze znajomymi i ocenia odpowiedź kciukiem w górę",
+      "tp": "chatbot, bileteria",
+      "th": "„Idziemy! Wszystko ogarnięte w 5 minut”",
+      "e": "2",
+      "op": "Decyzja o wyjściu podjęta od razu, bez czekania na odpowiedź organizatora"
+     }
+    ]
+   }
+  },
+  "mvp": {
+   "list": [
+    {
+     "id": "f7hynvx4",
+     "t": "Odpowiada na podstawowe pytania o imprezę (data, miejsce, bilety, wejścia)",
+     "r": "",
+     "w": ""
+    },
+    {
+     "id": "fekldkjd",
+     "t": "Przedstawia harmonogram artystów z godziną i sceną; gdy line-up nie jest jeszcze w pełni ogłoszony, mówi to wprost i podaje, kiedy i gdzie pojawią się ogłoszenia",
+     "r": "",
+     "w": ""
+    },
+    {
+     "id": "fwcz329p",
+     "t": "Podaje najważniejsze miejsca na terenie: pomoc medyczną i punkty z wodą",
+     "r": "",
+     "w": ""
+    },
+    {
+     "id": "f8u5dy4v",
+     "t": "Przedstawia najważniejsze punkty regulaminu imprezy masowej z odwołaniem do paragrafu",
+     "r": "",
+     "w": ""
+    },
+    {
+     "id": "fmfsv4am",
+     "t": "Przy pytaniach o bilety, na które nie zna odpowiedzi, przekierowuje do osób odpowiedzialnych za bilety",
+     "r": "",
+     "w": ""
+    },
+    {
+     "id": "fa7n1aw2",
+     "t": "Na pytanie mieszkańców podaje utrudnienia w ruchu i godzinę końca koncertów (tylko na pytanie, nie w każdej odpowiedzi)",
+     "r": "",
+     "w": ""
+    },
+    {
+     "id": "cut"
+    },
+    {
+     "id": "fp4nel9k",
+     "t": "Panel organizatora z najczęstszymi słowami w czasie rzeczywistym",
+     "r": "wymaga serwera i bazy danych",
+     "w": "po pierwszej imprezie, gdy zbierzemy statystyki"
+    },
+    {
+     "id": "fen9ver3",
+     "t": "Wersja angielska dla studentów z wymiany",
+     "r": "brak czasu na tłumaczenie i utrzymanie dwóch baz wiedzy",
+     "w": "po ocenie pierwszej wersji"
+    }
+   ]
+  }
+ }
+}

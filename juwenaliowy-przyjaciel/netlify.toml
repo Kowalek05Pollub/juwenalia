@@ -1,0 +1,11 @@
+# Konfiguracja Netlify dla chatbota „Juwenaliowy przyjaciel”
+[build]
+  # folder ze stroną (index.html, app.js, bot.js, baza-wiedzy.js …)
+  publish = "public"
+  # folder z funkcjami serwerowymi = nasze API (/api/czat, /api/statystyki)
+  functions = "netlify/functions"
+  # strona nie wymaga budowania – brak komendy build
+
+[functions]
+  # esbuild dołącza do funkcji pliki public/bot.js i public/baza-wiedzy.js
+  node_bundler = "esbuild"

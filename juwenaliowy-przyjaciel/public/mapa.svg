@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, sans-serif">
+  <title id="t">Przykładowa mapa terenu Juwenaliów PL</title>
+  <desc id="d">Schemat: Scena Główna na środku od strony ul. Nadbystrzyckiej, Scena Klubowa z tyłu przy parkingu P2, strefa gastronomiczna między scenami, punkt medyczny po lewej stronie Sceny Głównej, toalety za Sceną Główną, przy gastronomii, przy Scenie Klubowej i przy Bramce A, bramki A i C od ul. Nadbystrzyckiej, bramka B od parkingu P2.</desc>
+  <rect width="640" height="480" fill="#F4EEFF"/>
+  <rect x="0" y="430" width="640" height="50" fill="#D9D2E6"/>
+  <text x="320" y="461" text-anchor="middle" font-size="15" font-weight="700" fill="#3B2266">ul. Nadbystrzycka</text>
+  <rect x="40" y="40" width="560" height="380" rx="28" fill="#CDEBC9" stroke="#5B9C54" stroke-width="3"/>
+  <!-- Scena Główna -->
+  <rect x="210" y="300" width="220" height="70" rx="10" fill="#5B21B6"/>
+  <text x="320" y="342" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">SCENA GŁÓWNA</text>
+  <!-- Scena Klubowa -->
+  <rect x="380" y="70" width="170" height="56" rx="10" fill="#7C3AED"/>
+  <text x="465" y="104" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">SCENA KLUBOWA</text>
+  <!-- Gastro -->
+  <rect x="200" y="170" width="200" height="70" rx="12" fill="#FDE7C7" stroke="#C2700A" stroke-width="2"/>
+  <text x="300" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#7A4306">STREFA GASTRO</text>
+  <text x="300" y="220" text-anchor="middle" font-size="12" fill="#7A4306">jedzenie · napoje · merch</text>
+  <!-- Medyczny -->
+  <rect x="120" y="300" width="70" height="56" rx="8" fill="#fff" stroke="#C81E1E" stroke-width="3"/>
+  <path d="M155 312v32M139 328h32" stroke="#C81E1E" stroke-width="8"/>
+  <text x="155" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#8A1414">medyczny + woda</text>
+  <!-- Toalety -->
+  <g font-size="12" font-weight="800" fill="#fff">
+    <rect x="440" y="300" width="40" height="30" rx="6" fill="#0E6FA8"/><text x="460" y="320" text-anchor="middle">WC</text>
+    <rect x="410" y="190" width="40" height="30" rx="6" fill="#0E6FA8"/><text x="430" y="210" text-anchor="middle">WC♿</text>
+    <rect x="330" y="80" width="40" height="30" rx="6" fill="#0E6FA8"/><text x="350" y="100" text-anchor="middle">WC</text>
+    <rect x="80" y="380" width="40" height="30" rx="6" fill="#0E6FA8"/><text x="100" y="400" text-anchor="middle">WC♿</text>
+  </g>
+  <!-- Bramki -->
+  <g font-size="14" font-weight="800">
+    <rect x="70" y="410" width="60" height="26" rx="6" fill="#2A0E4F"/><text x="100" y="428" text-anchor="middle" fill="#fff">A</text>
+    <rect x="140" y="410" width="60" height="26" rx="6" fill="#2A0E4F"/><text x="170" y="428" text-anchor="middle" fill="#fff">C ♿</text>
+    <rect x="560" y="80" width="60" height="26" rx="6" fill="#2A0E4F"/><text x="590" y="98" text-anchor="middle" fill="#fff">B</text>
+  </g>
+  <text x="210" y="402" font-size="12" fill="#3B2266">punkt informacyjny · rzeczy znalezione · ładowanie</text>
+  <text x="590" y="130" text-anchor="middle" font-size="12" fill="#3B2266">parking P2</text>
+  <!-- znak wodny -->
+  <text x="320" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#B42318">PRZYKŁADOWA MAPA – PODMIEŃ NA OFICJALNĄ</text>
+</svg>

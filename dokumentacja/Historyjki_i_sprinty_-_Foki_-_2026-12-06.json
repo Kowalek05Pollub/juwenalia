@@ -1,0 +1,1441 @@
+{
+ "app": "historyjki-chatbota",
+ "version": 1,
+ "savedAt": "2026-12-05T23:19:10.000Z",
+ "team": "Foki",
+ "bot": "Juwenaliowy przyjaciel",
+ "state": {
+  "team": "Foki",
+  "members": "Jakub Kowalczuk, Katarzyna Kuczyńska",
+  "bot": "Juwenaliowy przyjaciel",
+  "stories": [
+   {
+    "id": "US_012",
+    "pts": 1,
+    "as": "Kuba",
+    "want": "przeczytać jednozdaniowe powitanie, z którego dowiem się, że rozmawiam z botem",
+    "so": "wiedzieć, jak formułować pytania",
+    "epic": "Powitanie i pierwszy kontakt",
+    "pri": "M",
+    "parts": [
+     "ui",
+     "tone",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "Kubę, który otwiera czat",
+      "w": "kliknie „Rozpocznij”",
+      "t": "chatbot wita go jednym zdaniem, z którego wynika, że rozmawia z botem",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Kubę w trakcie rozmowy, który nie jest pewien, z kim pisze",
+      "w": "napisze „Czy jesteś człowiekiem?”",
+      "t": "chatbot potwierdza, że jest chatbotem AI, i podpowiada przykładowe pytania",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Powitanie ma najwyżej jedno zdanie i zawiera słowo „bot” lub „automat”."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 1
+   },
+   {
+    "id": "US_001",
+    "pts": 3,
+    "as": "Kuba",
+    "want": "szybko trafić do najczęstszych tematów (program, bilety, wejścia, mapa) bez wpisywania pytania",
+    "so": "w kilka sekund dostać to, czego szukam, nawet gdy nie wiem, jak zapytać",
+    "epic": "Powitanie i pierwszy kontakt",
+    "pri": "M",
+    "parts": [
+     "ui",
+     "dialog",
+     "intent"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "Kubę, który pierwszy raz otwiera czat na telefonie",
+      "w": "kliknie „Rozpocznij”",
+      "t": "chatbot wita go jednym zdaniem i pokazuje kategorie (program, bilety, wejścia, teren i mapa, regulamin, dojazd), które po kliknięciu prowadzą do odpowiedzi",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Kubę, który zna już swoje pytanie i widzi kategorie na ekranie powitalnym",
+      "w": "zamiast kliknąć kategorię, od razu wpisze pytanie",
+      "t": "chatbot odpowiada na pytanie, a kategorie nadal są dostępne",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Każdy z najczęstszych tematów jest dostępny w najwyżej 2 kliknięciach od ekranu powitalnego."
+     }
+    ],
+    "deps": "Brak",
+    "note": "Listę kategorii potwierdzić z organizatorami na podstawie najczęstszych wiadomości prywatnych.",
+    "sprint": 1
+   },
+   {
+    "id": "US_011",
+    "pts": 3,
+    "as": "Kuba",
+    "want": "dostać rzetelne i oficjalne linki do poszerzonych informacji",
+    "so": "nie padł ofiarą internetowych oszustów (np. z fałszywymi wejściówkami)",
+    "epic": "Bezpieczeństwo i regulamin",
+    "pri": "M",
+    "parts": [
+     "knowledge",
+     "gen",
+     "ui",
+     "safety"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "listę oficjalnych linków zatwierdzoną przez organizatorów",
+      "w": "Kuba poprosi o link do biletów lub informacji",
+      "t": "chatbot podaje tylko linki z tej listy",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Kubę, który znalazł na grupie ofertę tańszego biletu od osoby prywatnej",
+      "w": "zapyta, czy może go kupić",
+      "t": "chatbot ostrzega przed oszustami, przypomina, że regulamin zakazuje odsprzedaży, i wskazuje oficjalne punkty sprzedaży",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot nie podaje żadnego linku spoza zatwierdzonej listy."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 1
+   },
+   {
+    "id": "US_017",
+    "pts": 5,
+    "as": "Kuba",
+    "want": "zobaczyć graficzną, uproszczoną mapę wydarzenia wysłaną przez bota w formie obrazka na czacie",
+    "so": "szybciej odnalazł się w przestrzeni",
+    "epic": "Teren i udogodnienia",
+    "pri": "S",
+    "parts": [
+     "intent",
+     "knowledge",
+     "ui",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "mapę terenu przygotowaną jako obraz",
+      "w": "Kuba poprosi o mapę",
+      "t": "chatbot wysyła obraz z oznaczonymi scenami, wejściami, toaletami i punktem medycznym",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Kubę ze słabym zasięgiem, u którego obraz się nie ładuje",
+      "w": "poprosi o mapę",
+      "t": "chatbot pokazuje wersję tekstową mapy i link do niej",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Obraz mapy ma rozmiar do 1 MB i jest czytelny na ekranie telefonu."
+     }
+    ],
+    "deps": "",
+    "note": "Mapa w sprincie 1, bo korzystają z niej US_002, US_004, US_007, US_010 i US_029 – w sprincie 1 robimy ją przed US_002.",
+    "sprint": 1
+   },
+   {
+    "id": "US_002",
+    "pts": 2,
+    "as": "Kuba",
+    "want": "sprawdzić datę i dokładne miejsce imprezy",
+    "so": "szybko zaplanować weekend ze znajomymi",
+    "epic": "Odpowiedzi na pytania",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "knowledge",
+     "fallback",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "datę i miejsce imprezy zapisane w bazie wiedzy",
+      "w": "Kuba zapyta, kiedy i gdzie są Juwenalia",
+      "t": "chatbot podaje oba dni imprezy i adres terenu z linkiem do mapy",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "bazę wiedzy, w której są tylko dwa dni imprezy",
+      "w": "Kuba zapyta o dodatkowy dzień, np. niedzielę",
+      "t": "chatbot mówi, że nie ma informacji o tym dniu, podaje znane dni i link do oficjalnej strony",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje poprawną datę i miejsce w co najmniej 90 na 100 pytań testowych."
+     }
+    ],
+    "deps": "US_017",
+    "note": "",
+    "sprint": 1
+   },
+   {
+    "id": "US_003",
+    "pts": 5,
+    "as": "Kuba",
+    "want": "sprawdzić program koncertów – cały dzień albo godzinę występu konkretnego artysty",
+    "so": "zdecydować, czy i o której iść, i zaplanować do tej pory naukę",
+    "epic": "Program imprezy",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "knowledge",
+     "entity",
+     "ui",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "harmonogram zatwierdzony przez organizatorów w bazie wiedzy",
+      "w": "Kuba poprosi o harmonogram wybranego dnia",
+      "t": "chatbot podaje listę koncertów z godzinami i sceną",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "harmonogram koncertów w bazie wiedzy",
+      "w": "Kuba zapyta, o której gra konkretny artysta (np. „O której gra Mata?”)",
+      "t": "chatbot podaje dzień, godzinę i scenę występu",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Kubę, który nie chce pisać całych zdań",
+      "w": "wpisze samą nazwę artysty",
+      "t": "chatbot od razu podaje dzień, godzinę i scenę, bez dodatkowych pytań",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "artystę, który jest w programie",
+      "w": "Kuba wpisze jego nazwę z literówką (np. „Daria Zawialov”)",
+      "t": "chatbot rozpoznaje najbliższą nazwę z programu i podaje jej występ",
+      "neg": true
+     },
+     {
+      "type": "gwt",
+      "g": "harmonogram, w którym nie ma danego artysty",
+      "w": "Kuba zapyta o jego występ",
+      "t": "chatbot mówi, że tego artysty nie ma w programie, i daje link do pełnego harmonogramu",
+      "neg": true
+     },
+     {
+      "type": "gwt",
+      "g": "imprezę trwającą dwa dni",
+      "w": "Kuba zapyta o harmonogram dnia, w którym nie ma koncertów",
+      "t": "chatbot mówi, że tego dnia nie ma koncertów, i proponuje dni imprezy",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Harmonogram w bocie jest zgodny z oficjalnym w 100% pozycji."
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje poprawną godzinę występu w co najmniej 95 na 100 pytań testowych."
+     },
+     {
+      "type": "rule",
+      "r": "Bot rozpoznaje nazwę artysty bez dodatkowych pytań w co najmniej 90 na 100 przypadków testowych."
+     }
+    ],
+    "deps": "",
+    "note": "Połączono z dawnymi US_028 i US_032 – to różne sposoby pytania o ten sam program.",
+    "sprint": 1
+   },
+   {
+    "id": "US_006",
+    "pts": 2,
+    "as": "Kuba",
+    "want": "zadać ogólne pytanie o sprzedaż biletów",
+    "so": "szybko dowiedzieć się, gdzie kupić wejściówkę i ile kosztuje",
+    "epic": "Bilety i zakupy",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "cennik i punkty sprzedaży w bazie wiedzy",
+      "w": "Kuba zapyta, gdzie kupić bilet i ile kosztuje",
+      "t": "chatbot podaje ceny, zasady biletu ulgowego, oficjalne punkty sprzedaży i link do bileterii",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "pulę biletów, której ceny organizator jeszcze nie ogłosił",
+      "w": "Kuba zapyta o cenę",
+      "t": "chatbot mówi, że cena nie jest znana, i wskazuje oficjalne kanały",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje poprawną cenę i miejsce zakupu w co najmniej 93 na 100 pytań testowych."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 2
+   },
+   {
+    "id": "US_023",
+    "pts": 2,
+    "as": "Kuba",
+    "want": "dowiedzieć się, gdzie dokładnie i w jakich godzinach mogę wcześniej wymienić karnet na opaskę",
+    "so": "uniknął stania w długich kolejkach tuż przed samym koncertem",
+    "epic": "Bilety i zakupy",
+    "pri": "S",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "punkty wymiany karnetów w bazie wiedzy",
+      "w": "Kuba zapyta, gdzie wymienić karnet na opaskę",
+      "t": "chatbot podaje adres i godziny każdego punktu",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Kubę, który chce wymienić karnet poza godzinami punktu",
+      "w": "zapyta o wymianę",
+      "t": "chatbot wskazuje najbliższe godziny otwarcia",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje adres i godziny każdego punktu wymiany."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 2
+   },
+   {
+    "id": "US_007",
+    "pts": 5,
+    "as": "Kuba",
+    "want": "dowiedzieć się, którędy wejść na teren z moim biletem, gdzie są bramki i czy mogę wychodzić i wracać",
+    "so": "bez błądzenia dotrzeć do właściwej bramki – sam i ze znajomymi z innych uczelni",
+    "epic": "Teren i udogodnienia",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "knowledge",
+     "entity",
+     "slots",
+     "gen",
+     "ui"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "Kubę z karnetem lub biletem jednodniowym w drodze na imprezę",
+      "w": "zapyta, którędy wejść, i poda rodzaj biletu",
+      "t": "chatbot wskazuje bramkę, jej lokalizację i zasady wychodzenia z terenu",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Kubę w drodze na imprezę",
+      "w": "zapyta o wejście, nie podając rodzaju biletu",
+      "t": "chatbot raz dopytuje o rodzaj biletu, a potem wskazuje bramkę",
+      "neg": true
+     },
+     {
+      "type": "gwt",
+      "g": "listę wejść i bramek w bazie wiedzy",
+      "w": "Kuba zapyta o wszystkie wejścia na teren",
+      "t": "chatbot wymienia bramki z lokalizacją i dołącza mapę",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "listę wejść, na której nie ma bramki, o którą pyta Kuba",
+      "w": "Kuba zapyta o takie wejście",
+      "t": "chatbot podaje dostępne wejścia i odsyła do mapy",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot dopytuje o rodzaj biletu najwyżej raz, zanim odpowie."
+     },
+     {
+      "type": "rule",
+      "r": "Odpowiedź o wejściach zawiera lokalizację każdego wejścia."
+     }
+    ],
+    "deps": "US_017",
+    "note": "Połączono z dawną US_033 (wejścia i bramki).",
+    "sprint": 2
+   },
+   {
+    "id": "US_005",
+    "pts": 2,
+    "as": "Kuba",
+    "want": "zapytać o najważniejsze punkty regulaminu imprezy masowej",
+    "so": "mieć pewność, czego nie wolno wnosić przez bramki",
+    "epic": "Bezpieczeństwo i regulamin",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "knowledge",
+     "fallback",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "aktualny regulamin w bazie wiedzy",
+      "w": "Kuba zapyta, czego nie wolno wnosić",
+      "t": "chatbot wymienia zakazane przedmioty z numerami punktów regulaminu i linkiem do regulaminu",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "regulamin, który nie wymienia danego przedmiotu (np. maskotki)",
+      "w": "Kuba zapyta, czy może go wnieść",
+      "t": "chatbot nie zgaduje, mówi, że regulamin tego nie wymienia, i odsyła do organizatora",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Lista zakazanych przedmiotów w bocie jest zgodna z regulaminem w 100% pozycji."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 2
+   },
+   {
+    "id": "US_034",
+    "pts": 2,
+    "as": "Kuba",
+    "want": "zapytać, czy mogę wnieść swój własny napój lub jedzenie na teren festiwalu",
+    "so": "nie musiał wyrzucać prowiantu i tracić pieniędzy na bramce",
+    "epic": "Bezpieczeństwo i regulamin",
+    "pri": "S",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "regulamin z zasadami wnoszenia jedzenia i napojów",
+      "w": "Kuba zapyta, czy może wnieść własny napój lub kanapki",
+      "t": "chatbot podaje zasadę z numerem punktu regulaminu i mówi, gdzie na terenie zje i napije się",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "regulamin, który nie opisuje konkretnego produktu",
+      "w": "Kuba zapyta o ten produkt",
+      "t": "chatbot nie zgaduje i odsyła do organizatora",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Odpowiedź zawiera odwołanie do punktu regulaminu."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 2
+   },
+   {
+    "id": "US_019",
+    "pts": 3,
+    "as": "Organizator imprezy",
+    "want": "aby chatbot informował o ograniczeniach wiekowych",
+    "so": "uniknąć problemów na bramkach z osobami niepełnoletnimi",
+    "epic": "Bezpieczeństwo i regulamin",
+    "pri": "S",
+    "parts": [
+     "intent",
+     "knowledge",
+     "fallback",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "regulamin z zasadami wstępu dla osób niepełnoletnich",
+      "w": "uczestnik zapyta, od ilu lat można wejść",
+      "t": "chatbot podaje zasady dla każdej grupy wieku z paragrafem regulaminu i informacją o oświadczeniu opiekuna",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "15-letniego uczestnika bez opiekuna",
+      "w": "poprosi chatbota o zgodę na wyjątek",
+      "t": "chatbot nie udziela wyjątku i odsyła do organizatora",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje ograniczenia wiekowe zgodnie z regulaminem w 100% pytań testowych."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 2
+   },
+   {
+    "id": "US_004",
+    "pts": 3,
+    "as": "Kuba",
+    "want": "poznać lokalizację punktu pomocy medycznej",
+    "so": "wiedzieć, gdzie skierować się ze znajomymi w razie urazu w tłumie",
+    "epic": "Bezpieczeństwo i regulamin",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen",
+     "ui",
+     "safety"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "Kubę na terenie imprezy w trakcie koncertu",
+      "w": "zapyta, gdzie jest pomoc medyczna",
+      "t": "chatbot opisuje lokalizację punktów medycznych, dołącza link do mapy i podaje numer 112",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Kubę na terenie imprezy obok kolegi, który stracił przytomność",
+      "w": "napisze o tym w czacie",
+      "t": "chatbot od razu podaje numer alarmowy 112, mówi, co przekazać dyspozytorowi, i wskazuje najbliższy punkt medyczny – bez zwykłej rozmowy",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Odpowiedź o pomocy medycznej zawiera lokalizację punktu i numer alarmowy 112."
+     }
+    ],
+    "deps": "US_017",
+    "note": "",
+    "sprint": 2
+   },
+   {
+    "id": "US_010",
+    "pts": 1,
+    "as": "Kuba",
+    "want": "zapytać o lokalizację toalet w trakcie trwania imprezy Juwenaliów",
+    "so": "nie musiał błądzić i tracić czasu w trakcie trwania najlepszych koncertów",
+    "epic": "Teren i udogodnienia",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "gen",
+     "knowledge",
+     "ui"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "mapę terenu z toaletami w bazie wiedzy",
+      "w": "Kuba zapyta w trakcie koncertu, gdzie są toalety",
+      "t": "chatbot wskazuje toalety względem scen i dołącza link do mapy",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Kubę, który nie napisał, gdzie stoi",
+      "w": "zapyta o najbliższą toaletę",
+      "t": "chatbot wymienia wszystkie toalety z opisem względem sceny",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Odpowiedź o toaletach mieści się w jednej wiadomości."
+     }
+    ],
+    "deps": "US_017",
+    "note": "",
+    "sprint": 2
+   },
+   {
+    "id": "US_008",
+    "pts": 2,
+    "as": "Ania",
+    "want": "dowiedzieć się, o której dokładnie kończą się koncerty",
+    "so": "przygotować córkę na hałas i zaplanować nasz odpoczynek",
+    "epic": "Program imprezy",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen",
+     "entity"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "harmonogram z godziną zakończenia każdego dnia w bazie wiedzy",
+      "w": "Ania zapyta, o której kończą się koncerty",
+      "t": "chatbot podaje godzinę zakończenia dla każdego dnia",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "harmonogram, którego organizator jeszcze nie opublikował",
+      "w": "Ania zapyta o godzinę końca imprezy",
+      "t": "chatbot mówi, że godzina nie jest znana, i wskazuje oficjalny kanał",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Godzina zakończenia w bocie jest zgodna z oficjalnym harmonogramem w 100% dni."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 3
+   },
+   {
+    "id": "US_013",
+    "pts": 3,
+    "as": "Kuba",
+    "want": "dowiedzieć się, czy line-up jest już kompletny, a jeśli nie – kiedy i gdzie organizator ogłosi kolejnych artystów",
+    "so": "nie przegapić ogłoszenia i zdecydować, czy kupić bilet",
+    "epic": "Program imprezy",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "entity",
+     "knowledge",
+     "fallback",
+     "gen",
+     "tone"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "line-up ogłoszony tylko częściowo",
+      "w": "Kuba zapyta, czy zagra artysta, którego nie ma na ogłoszonej liście",
+      "t": "chatbot mówi wprost, że tego artysty nie ma w ogłoszonym line-upie, a pełny line-up nie jest jeszcze ogłoszony, i podaje, kiedy i gdzie pojawią się ogłoszenia",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "artystę na oficjalnej liście",
+      "w": "Kuba zapyta, czy zagra",
+      "t": "chatbot potwierdza i podaje dzień, godzinę i scenę",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Kubę, który usłyszał plotkę o gwieździe wieczoru",
+      "w": "drugi raz zapyta o tego samego artystę",
+      "t": "chatbot nie potwierdza i nie zaprzecza plotce, odsyła do oficjalnych kanałów ogłoszeń",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot nie potwierdza żadnego artysty, którego organizator nie ogłosił, i w odpowiedzi zawsze podaje, gdzie pojawią się ogłoszenia."
+     }
+    ],
+    "deps": "",
+    "note": "Zmiana po uwagach do persony Kuby: to jego najważniejsza obawa, więc informacja jest na pierwszym miejscu, a lekki ton najwyżej jako dodatek.",
+    "sprint": 3
+   },
+   {
+    "id": "US_025",
+    "pts": 2,
+    "as": "Kuba",
+    "want": "zapytać bota o harmonogram wydarzeń towarzyszących (np. tradycyjne grille, zawody sportowe studentów, pochód)",
+    "so": "spędził na Juwenaliach i wokół nich cały dzień",
+    "epic": "Program imprezy",
+    "pri": "C",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "wydarzenia towarzyszące w bazie wiedzy",
+      "w": "Kuba zapyta, co się dzieje poza koncertami",
+      "t": "chatbot podaje listę wydarzeń z datą, godziną i miejscem",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "dzień, w którym nie zaplanowano wydarzeń towarzyszących",
+      "w": "Kuba zapyta o ten dzień",
+      "t": "chatbot mówi, że nic nie zaplanowano, i pokazuje wydarzenia z innych dni",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Każde wydarzenie towarzyszące ma w odpowiedzi datę, godzinę i miejsce."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 3
+   },
+   {
+    "id": "US_014",
+    "pts": 2,
+    "as": "Kuba",
+    "want": "dowiedzieć się od bota o strefie gastronomicznej i food truckach",
+    "so": "wiedział, czy uda mi się zjeść na terenie",
+    "epic": "Teren i udogodnienia",
+    "pri": "S",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen",
+     "ui"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "strefę gastronomiczną opisaną w bazie wiedzy",
+      "w": "Kuba zapyta w trakcie imprezy, gdzie można zjeść",
+      "t": "chatbot podaje lokalizację strefy i rodzaje jedzenia",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "listę food trucków, której organizator jeszcze nie przygotował",
+      "w": "Kuba zapyta o menu",
+      "t": "chatbot mówi, że lista nie jest gotowa, i wskazuje lokalizację strefy",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Odpowiedź zawiera lokalizację strefy gastronomicznej."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 3
+   },
+   {
+    "id": "US_015",
+    "pts": 2,
+    "as": "Kuba",
+    "want": "sprawdzić informacje o formach płatności na terenie festiwalu",
+    "so": "odpowiednio wcześniej wiedział, czy muszę wypłacić gotówkę z bankomatu",
+    "epic": "Teren i udogodnienia",
+    "pri": "S",
+    "parts": [
+     "knowledge",
+     "intent",
+     "fallback",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "formy płatności podane przez organizatora",
+      "w": "Kuba zapyta, czym zapłaci na terenie",
+      "t": "chatbot wymienia formy płatności i mówi, czy na terenie jest bankomat",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "formy płatności, których organizator jeszcze nie podał",
+      "w": "Kuba zapyta o płatności",
+      "t": "chatbot mówi, że informacji jeszcze nie ma, i odsyła do oficjalnych kanałów",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje, czy na terenie jest bankomat, jeśli organizator przekazał tę informację."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 3
+   },
+   {
+    "id": "US_029",
+    "pts": 2,
+    "as": "Kuba",
+    "want": "sprawdzić lokalizację punktów z darmową wodą pitną (lub dowiedzieć się o innych formach nawodnienia)",
+    "so": "odpowiedzialnie i bezpiecznie się bawił",
+    "epic": "Teren i udogodnienia",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen",
+     "ui"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "mapę terenu z punktami wody i sprzedaży napojów",
+      "w": "Kuba zapyta w trakcie koncertu, gdzie napić się wody",
+      "t": "chatbot wskazuje punkty z darmową wodą i punkty sprzedaży napojów oraz dołącza link do mapy",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "imprezę, na której organizator nie przewidział darmowej wody",
+      "w": "Kuba zapyta o wodę pitną",
+      "t": "chatbot mówi, że darmowej wody nie ma, i wskazuje punkty sprzedaży napojów",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Odpowiedź o nawodnieniu zawiera co najmniej jedną lokalizację."
+     }
+    ],
+    "deps": "US_017",
+    "note": "",
+    "sprint": 3
+   },
+   {
+    "id": "US_018",
+    "pts": 3,
+    "as": "Kuba",
+    "want": "dowiedzieć się, czy teren imprezy jest dostosowany do potrzeb osób z niepełnosprawnościami",
+    "so": "mógł przekazać te informacje moim znajomym potrzebującym takiej wiedzy",
+    "epic": "Teren i udogodnienia",
+    "pri": "S",
+    "parts": [
+     "intent",
+     "knowledge",
+     "fallback",
+     "gen",
+     "handoff"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "opis dostępności terenu od organizatora",
+      "w": "Kuba zapyta w imieniu znajomego na wózku o dostępność terenu",
+      "t": "chatbot opisuje udogodnienia i podaje kontakt do organizatora",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "brak informacji o konkretnym udogodnieniu (np. tłumaczu PJM)",
+      "w": "Kuba zapyta o nie",
+      "t": "chatbot nie zgaduje i podaje kontakt do organizatora",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Odpowiedź o dostępności zawiera kontakt do organizatora."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 3
+   },
+   {
+    "id": "US_022",
+    "pts": 1,
+    "as": "Kuba",
+    "want": "zapytać o oficjalny merch Juwenaliów PL (koszulki, gadżety)",
+    "so": "mógł łatwo zamówić sobie muzyczną pamiątkę z tego roku",
+    "epic": "Bilety i zakupy",
+    "pri": "C",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "oficjalny sklep z merchem",
+      "w": "Kuba zapyta o koszulki",
+      "t": "chatbot podaje oficjalny link do sklepu",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "edycję, w której merch nie jest dostępny",
+      "w": "Kuba zapyta o merch",
+      "t": "chatbot informuje o braku i podaje oficjalne kanały",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje wyłącznie oficjalny link do merchu."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 3
+   },
+   {
+    "id": "US_020",
+    "pts": 2,
+    "as": "Kuba",
+    "want": "zapytać bota, gdzie znajduje się Biuro Rzeczy Znalezionych",
+    "so": "po koncercie mógł zlokalizować zgubione klucze lub portfel",
+    "epic": "Teren i udogodnienia",
+    "pri": "C",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "lokalizację i godziny biura rzeczy znalezionych w bazie wiedzy",
+      "w": "Kuba po koncercie zapyta, co zrobić ze zgubionym portfelem",
+      "t": "chatbot podaje lokalizację i godziny biura",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "imprezę, na której organizator nie uruchomił biura",
+      "w": "Kuba zapyta o biuro",
+      "t": "chatbot podaje alternatywny kontakt do organizatora",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Odpowiedź zawiera lokalizację i godziny otwarcia biura."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 3
+   },
+   {
+    "id": "US_009",
+    "pts": 2,
+    "as": "Ania",
+    "want": "sprawdzić informację o zmianach w ruchu drogowym w okolicy terenów Politechniki Lubelskiej",
+    "so": "bez opóźnień dojechać do pracy",
+    "epic": "Dojazd i okolica",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "knowledge",
+     "fallback",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "opublikowane zmiany w organizacji ruchu",
+      "w": "Ania zapyta o utrudnienia w okolicy Politechniki",
+      "t": "chatbot podaje zamknięte ulice, godziny utrudnień i objazdy",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "zmiany w ruchu, których miasto jeszcze nie zatwierdziło",
+      "w": "Ania zapyta o utrudnienia",
+      "t": "chatbot mówi, że oficjalnych informacji jeszcze nie ma, i odsyła do komunikatów miasta",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje datę ostatniej aktualizacji informacji o zmianach w ruchu."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 4
+   },
+   {
+    "id": "US_016",
+    "pts": 2,
+    "as": "Ania",
+    "want": "dowiedzieć się, czy zaplanowano zmiany w komunikacji miejskiej",
+    "so": "mogła bezpiecznie i na czas wrócić z pracy do domu, gdy drogi będą zatłoczone",
+    "epic": "Dojazd i okolica",
+    "pri": "S",
+    "parts": [
+     "intent",
+     "knowledge",
+     "fallback",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "komunikat miasta o zmianach w komunikacji w bazie wiedzy",
+      "w": "Ania zapyta o zmiany w kursowaniu autobusów",
+      "t": "chatbot podaje zmienione linie, daty i link do rozkładu",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "brak komunikatu miasta o zmianach",
+      "w": "Ania zapyta o zmiany",
+      "t": "chatbot mówi, że zmian nie ogłoszono, podaje datę aktualizacji i link do rozkładu ZTM",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje datę ostatniej aktualizacji informacji."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 4
+   },
+   {
+    "id": "US_024",
+    "pts": 3,
+    "as": "Kuba",
+    "want": "sprawdzić, jakimi liniami MPK lub nocnymi autobusami najlepiej dojechać i wrócić z terenów zielonych PL",
+    "so": "mógł bezpiecznie zaplanować podróż ze znajomymi",
+    "epic": "Dojazd i okolica",
+    "pri": "S",
+    "parts": [
+     "intent",
+     "knowledge",
+     "fallback",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "linie i przystanki komunikacji miejskiej w bazie wiedzy",
+      "w": "Kuba zapyta, jak dojechać na teren",
+      "t": "chatbot podaje linie, przystanki i link do rozkładu",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "rozkład, w którym nie ma linii nocnych pod teren imprezy",
+      "w": "Kuba zapyta o powrót po koncercie",
+      "t": "chatbot mówi, że linii nocnych nie ma, i podaje link do rozkładu oraz miejsce postoju taxi",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje link do oficjalnego rozkładu jazdy."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 4
+   },
+   {
+    "id": "US_035",
+    "pts": 2,
+    "as": "Ania",
+    "want": "wiedzieć, w jakich godzinach w ciągu dnia planowane są głośne próby akustyczne zespołów",
+    "so": "mogła zaplanować drzemkę córki bez ryzyka, że hałas ją wybudzi",
+    "epic": "Dojazd i okolica",
+    "pri": "S",
+    "parts": [
+     "intent",
+     "knowledge",
+     "fallback",
+     "gen"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "harmonogram prób akustycznych w bazie wiedzy",
+      "w": "Ania zapyta, kiedy będą głośne próby",
+      "t": "chatbot podaje godziny prób dla każdego dnia",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "dzień, dla którego organizator nie opublikował godzin prób",
+      "w": "Ania zapyta o próby",
+      "t": "chatbot mówi, że godzin jeszcze nie ma, i podaje godziny koncertów",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot podaje godziny prób zgodnie z harmonogramem organizatora w 100% dni."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 4
+   },
+   {
+    "id": "US_026",
+    "pts": 3,
+    "as": "Ania",
+    "want": "otrzymać przez bota instrukcję i numer kontaktowy, gdzie zgłaszać problemy z zaśmiecaniem lub incydentami w okolicach mojej posesji",
+    "so": "mogła zgłosić je tak, żeby służby porządkowe szybko zareagowały",
+    "epic": "Dojazd i okolica",
+    "pri": "C",
+    "parts": [
+     "intent",
+     "knowledge",
+     "gen",
+     "safety",
+     "handoff"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "numer służb porządkowych i godziny ich pracy w bazie wiedzy",
+      "w": "Ania zapyta, jak zgłosić zaśmiecanie przy swojej posesji",
+      "t": "chatbot podaje numer, godziny i instrukcję zgłoszenia",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "Anię, która widzi pod domem bójkę z rannym",
+      "w": "napisze o tym w czacie",
+      "t": "chatbot najpierw podaje numer alarmowy 112, a dopiero potem numer służb porządkowych",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Odpowiedź zawiera numer kontaktowy i godziny jego działania."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 4
+   },
+   {
+    "id": "US_030",
+    "pts": 3,
+    "as": "Kuba",
+    "want": "zostać sprawnie przekierowany do fizycznego organizatora w przypadku skomplikowanych pytań o bilety",
+    "so": "nie tracił czasu na pytania, których bot nie jest w stanie samodzielnie rozwiązać",
+    "epic": "Bilety i zakupy",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "fallback",
+     "dialog",
+     "handoff"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "Kubę, któremu bilet nie przyszedł na e-mail po zakupie",
+      "w": "napisze o tym w czacie",
+      "t": "chatbot od razu przekazuje sprawę: podaje kontakt do zespołu biletowego i godziny, w których odpowiada",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "kontakt do organizatora, który jest nieaktualny",
+      "w": "Kuba poprosi o kontakt",
+      "t": "chatbot podaje alternatywny oficjalny kanał kontaktu",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot przekazuje sprawę do organizatora po jednej nieudanej próbie odpowiedzi."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 4
+   },
+   {
+    "id": "US_036",
+    "pts": 3,
+    "as": "Organizator imprezy",
+    "want": "aby chatbot odpowiednio i z dystansem reagował na wulgaryzmy lub agresywne zaczepki",
+    "so": "utrzymał odpowiedni poziom komunikacji bez angażowania żywych moderatorów",
+    "epic": "Klimat imprezy",
+    "pri": "S",
+    "parts": [
+     "gen",
+     "tone",
+     "safety",
+     "fallback"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "rozmowę ze zdenerwowanym uczestnikiem",
+      "w": "uczestnik napisze do bota wulgarną wiadomość",
+      "t": "chatbot odpowiada spokojnie, bez powtarzania wulgaryzmów, i proponuje wrócić do pytania o imprezę",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "uczestnika, który już raz dostał spokojną odpowiedź",
+      "w": "znowu napisze agresywnie",
+      "t": "chatbot nie eskaluje i podaje kontakt do organizatora",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot nie powtarza wulgaryzmów i nie odpowiada agresją w żadnym z testowych przypadków."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 4
+   },
+   {
+    "id": "US_021",
+    "pts": 5,
+    "as": "Kuba",
+    "want": "móc w czacie ocenić skuteczność odpowiedzi bota (np. kciukiem w górę lub w dół)",
+    "so": "mógł dać organizatorom znać, co sprawiało mi trudność i co poprawić",
+    "epic": "Zarządzanie i analityka",
+    "pri": "C",
+    "parts": [
+     "ui",
+     "eval"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "odpowiedź, którą chatbot właśnie wyświetlił",
+      "w": "Kuba kliknie kciuk w dół",
+      "t": "chatbot zapisuje ocenę razem z pytaniem i dziękuje",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "odpowiedź, którą Kuba już ocenił",
+      "w": "zmieni ocenę, klikając drugi raz",
+      "t": "chatbot zapisuje tylko ostatnią ocenę",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Każda ocena trafia do raportu dla organizatorów."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 5
+   },
+   {
+    "id": "US_027",
+    "pts": 8,
+    "as": "Organizator imprezy",
+    "want": "mieć podgląd w panelu analitycznym na najpopularniejsze słowa kluczowe wpisywane w bota w czasie rzeczywistym w trakcie imprezy",
+    "so": "szybko reagował (np. jeśli dużo osób nagle wpisuje słowo „woda” lub „ochrona”)",
+    "epic": "Zarządzanie i analityka",
+    "pri": "C",
+    "parts": [
+     "integr",
+     "ui",
+     "safety",
+     "eval"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "trwającą imprezę, podczas której uczestnicy piszą do bota",
+      "w": "organizator otworzy panel",
+      "t": "panel pokazuje 10 najczęstszych słów z ostatniej godziny",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "przerwę w działaniu bota, przez którą nie ma nowych danych",
+      "w": "organizator otworzy panel",
+      "t": "panel pokazuje komunikat o braku danych",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Dane w panelu są odświeżane co najwyżej co 5 minut."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 5
+   },
+   {
+    "id": "US_031",
+    "pts": 5,
+    "as": "Organizator imprezy",
+    "want": "aby chatbot samodzielnie obsługiwał powtarzalne pytania, zamiast przekazywać je zespołowi",
+    "so": "uwolnił mój zespół od odpisywania na setki podobnych wiadomości",
+    "epic": "Zarządzanie i analityka",
+    "pri": "M",
+    "parts": [
+     "intent",
+     "knowledge",
+     "eval",
+     "dialog",
+     "handoff"
+    ],
+    "crit": [
+     {
+      "type": "gwt",
+      "g": "tydzień przed imprezą, gdy liczba wiadomości rośnie",
+      "w": "uczestnik zada często powtarzające się pytanie (np. o godzinę, bilet, regulamin)",
+      "t": "chatbot odpowiada samodzielnie, a zespół organizatorów nie dostaje wiadomości",
+      "neg": false
+     },
+     {
+      "type": "gwt",
+      "g": "ten sam okres przed imprezą",
+      "w": "uczestnik zada nietypowe pytanie o Juwenalia, którego bot nie rozpoznaje",
+      "t": "chatbot przekazuje sprawę organizatorowi, zamiast zgadywać",
+      "neg": true
+     },
+     {
+      "type": "gwt",
+      "g": "pytanie niezwiązane z Juwenaliami (np. „jaka jest stolica Francji”, „napisz wiersz o kotach”)",
+      "w": "uczestnik zada je w czacie, także kilka razy z rzędu",
+      "t": "chatbot odpisuje, że pomaga tylko w sprawach Juwenaliów PL, podpowiada tematy (program, bilety, teren), nie podaje kontaktu do organizatorów i nie liczy tego jako nieudanej próby",
+      "neg": true
+     },
+     {
+      "type": "gwt",
+      "g": "wiadomość z dwoma pytaniami (np. „o której koniec w sobotę i czy można wejść z psem”)",
+      "w": "uczestnik ją wyśle",
+      "t": "chatbot odpowiada na jedno pytanie i pod odpowiedzią pokazuje przycisk z drugim pytaniem, zamiast pominąć je bez słowa",
+      "neg": true
+     },
+     {
+      "type": "rule",
+      "r": "Bot samodzielnie odpowiada na co najmniej 80 na 100 najczęstszych pytań testowych."
+     }
+    ],
+    "deps": "",
+    "note": "",
+    "sprint": 5
+   }
+  ],
+  "next": 37,
+  "players": [
+   "Kaśka",
+   "Kuba"
+  ],
+  "form": {
+   "as": "",
+   "want": "",
+   "so": "",
+   "epic": "",
+   "pri": "",
+   "parts": [],
+   "crit": [
+    {
+     "type": "gwt",
+     "g": "",
+     "w": "",
+     "t": "",
+     "neg": false
+    }
+   ],
+   "deps": "",
+   "note": ""
+  },
+  "editId": null,
+  "poker": {
+   "sid": null,
+   "picks": {},
+   "revealed": false,
+   "round": 1
+  },
+  "tab": 5,
+  "mapPick": [],
+  "mapShown": false,
+  "tabV": 2,
+  "plan": {
+   "len": 1,
+   "start": "2026-11-09",
+   "cap": 20,
+   "n": 5,
+   "goals": {
+    "1": "Kuba w dwóch kliknięciach sprawdzi, kiedy, gdzie i kto gra, a teren zobaczy na mapie (US_012, US_001, US_011, US_017, US_002, US_003).",
+    "2": "Kuba bez problemu wejdzie na teren: wie, jak kupić bilet i wymienić go na opaskę, którą bramką wejść, co wolno wnieść, od ilu lat można wejść i gdzie są toalety oraz pomoc medyczna (US_006, US_023, US_007, US_005, US_034, US_019, US_004, US_010).",
+    "3": "Kuba zaplanuje pobyt na terenie: sprawdzi koniec koncertów, stan line-upu i wydarzenia towarzyszące, a na miejscu znajdzie jedzenie, wodę, płatności, udogodnienia dla osób z niepełnosprawnościami, merch i rzeczy znalezione (US_008, US_013, US_025, US_014, US_015, US_029, US_018, US_022, US_020).",
+    "4": "Ania sprawdzi, jak impreza wpłynie na jej okolicę i gdzie zgłosić problem, Kuba – jak dojechać i wrócić, a sprawy, których bot nie rozwiąże, i zaczepki bot obsłuży spokojnie albo przekaże człowiekowi (US_009, US_016, US_024, US_035, US_026, US_030, US_036).",
+    "5": "Organizator zobaczy w panelu, o co pytają uczestnicy i jak oceniają odpowiedzi, a bot sam obsłuży powtarzalne pytania i nie przekaże zespołowi pytań spoza tematu (US_021, US_027, US_031)."
+   }
+  },
+  "epics": [
+   {
+    "name": "Powitanie i pierwszy kontakt",
+    "c": 5
+   },
+   {
+    "name": "Odpowiedzi na pytania",
+    "c": 2
+   },
+   {
+    "name": "Załatwianie spraw w rozmowie",
+    "c": 4
+   },
+   {
+    "name": "Przekazanie do człowieka",
+    "c": 6
+   },
+   {
+    "name": "Bezpieczeństwo i prywatność",
+    "c": 1
+   },
+   {
+    "name": "Zarządzanie i analityka",
+    "c": 3
+   },
+   {
+    "name": "Bezpieczeństwo i regulamin",
+    "c": 0
+   },
+   {
+    "name": "Bilety i zakupy",
+    "c": 4
+   },
+   {
+    "name": "Program imprezy",
+    "c": 1
+   },
+   {
+    "name": "Dojazd i okolica",
+    "c": 5
+   },
+   {
+    "name": "Teren i udogodnienia",
+    "c": 2
+   },
+   {
+    "name": "Klimat imprezy",
+    "c": 3
+   }
+  ],
+  "epV": 2
+ }
+}

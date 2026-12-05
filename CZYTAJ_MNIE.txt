@@ -1,0 +1,8 @@
+JUWENALIOWY PRZYJACIEL – wersja po uwagach z 06.12 (zespół Foki)
+
+juwenaliowy-przyjaciel/  – cały projekt (strona + API) do wgrania na GitHub.
+                           Na GitHub wgrywa się ZAWARTOŚĆ tego folderu.
+dokumentacja/            – pliki JSON do aplikacji zajęciowych:
+   Historyjki_i_sprinty_-_Foki_-_2026-12-06.json  (cele sprintów, sprinty tygodniowe, zależności od mapy)
+   Persony_i_podroz_-_Foki_-_2026-12-03.json      (bez zmian)
+   Tych plików nie wgrywa się na GitHub ani Netlify.
