@@ -19,15 +19,16 @@
       edycja: '2027',
       trybDemo: true,                                   // ← false po wpisaniu prawdziwych danych
       aktualizacjaDanych: '2026-11-26',                 // data ostatniej aktualizacji bazy
-      administrator: '[DO UZUPEŁNIENIA] Samorząd Studencki Politechniki Lubelskiej, ul. Nadbystrzycka 38, 20-618 Lublin',
-      kontaktIOD: '[DO UZUPEŁNIENIA] adres e-mail Inspektora Ochrony Danych uczelni',
-      dataPublikacji: '[DO UZUPEŁNIENIA] RRRR-MM-DD',
-      koordynatorDostepnosci: '[DO UZUPEŁNIENIA] imię i nazwisko, e-mail, telefon',
-      /* Opcjonalna anonimowa analityka dla organizatorów (US_021, US_027).
-         Puste = nic nie jest wysyłane (domyślnie). Jeśli wpiszecie adres (np. webhook
-         Google Apps Script), bot wyśle TYLKO: nazwę tematu (intencji), dopasowane słowa
-         kluczowe ze słownika i ocenę 👍/👎 – nigdy treści wiadomości. Zaktualizujcie
-         wtedy informację o prywatności. */
+      // Prototyp na zajęcia – przy wdrożeniu przez Samorząd zastąpić danymi Samorządu i IOD uczelni
+      administrator: 'Zespół projektowy Foki – Jakub Kowalczuk i Katarzyna Kuczyńska, studenci Politechniki Lubelskiej (prototyp przygotowany na zajęcia „Systemy chatbot oparte na sztucznej inteligencji”)',
+      kontaktZespolu: '',                               // ← e-mail zespołu (np. uczelniany); puste = kontakt przez prowadzącą zajęcia
+      kontaktIOD: 'nie dotyczy – prototyp studencki nie jest prowadzony przez uczelnię ani Samorząd (przy wdrożeniu: Inspektor Ochrony Danych Politechniki Lubelskiej)',
+      dataPublikacji: '2026-12-03',
+      aktualizacjaDeklaracji: '2026-12-06',
+      dataSamooceny: '2026-12-06',
+      koordynatorDostepnosci: 'Jakub Kowalczuk (zespół Foki)',
+      /* Opcjonalna zewnętrzna analityka (np. Google Apps Script) – puste = wyłączona. Bot wysłałby
+         tylko temat, słowa kluczowe ze słownika i ocenę, nigdy treści wiadomości. */
       analitykaEndpoint: '',
       /* Adres API chatbota (Netlify Functions z folderu netlify/functions).
          '/api' = strona pyta serwer (/api/czat), a statystyki trafiają do /api/statystyki.

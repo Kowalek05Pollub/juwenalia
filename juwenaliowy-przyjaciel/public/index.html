@@ -198,8 +198,9 @@ dialog::backdrop{background:rgba(30,11,46,.5)}
       <p><b>Juwenaliowy przyjaciel</b> to chatbot AI – program, który automatycznie odpowiada na pytania o Juwenalia Politechniki Lubelskiej. Informujemy o tym od pierwszej wiadomości, zgodnie z zasadą przejrzystości z art. 50 ust. 1 rozporządzenia (UE) 2024/1689 (AI Act).</p>
       <h3>Jak działa</h3>
       <ul>
-        <li>Rozpoznaje temat pytania (intencję) i ważne informacje (np. dzień, nazwę artysty, rodzaj biletu).</li>
-        <li>Odpowiedzi bierze <b>wyłącznie z bazy wiedzy</b> przygotowanej przez organizatorów. Nie przeszukuje internetu i nie wymyśla faktów – gdy czegoś nie wie, mówi to i odsyła do oficjalnych kanałów albo do ludzi.</li>
+        <li>Większość odpowiedzi przygotowuje <b>model językowy Gemini (Google)</b>, któremu przekazujemy bazę wiedzy organizatorów i instrukcję, żeby odpowiadał tylko na jej podstawie.</li>
+        <li>Nagłe wypadki, pomoc medyczna, regulamin i plotki o artystach obsługują <b>stałe reguły</b> – te odpowiedzi są zawsze takie same i cytują paragrafy regulaminu. Gdy model jest niedostępny, reguły odpowiadają na wszystkie pytania.</li>
+        <li>Chatbot nie przeszukuje internetu. Gdy czegoś nie ma w bazie wiedzy, mówi to i odsyła do oficjalnych kanałów albo do ludzi.</li>
         <li>Pokazuje tylko linki z zatwierdzonej listy organizatorów.</li>
         <li>Baza wiedzy zaktualizowana: <span data-kb="meta.aktualizacjaDanych"></span>.</li>
       </ul>
@@ -213,16 +214,17 @@ dialog::backdrop{background:rgba(30,11,46,.5)}
     </section>
     <section data-sec="privacy" role="tabpanel" hidden>
       <h3>Administrator danych</h3>
-      <p><span data-kb="meta.administrator" class="ph"></span>. Inspektor Ochrony Danych: <span data-kb="meta.kontaktIOD" class="ph"></span>.</p>
+      <p><span data-kb="meta.administrator"></span>. Kontakt: <span data-kb="meta.kontaktZespolu">przez prowadzącą zajęcia</span>. Inspektor Ochrony Danych: <span data-kb="meta.kontaktIOD"></span>.</p>
       <h3>Co dzieje się z Twoją rozmową</h3>
       <ul>
         <li data-tryb="lokalny">Wiadomości są przetwarzane <b>tylko w Twojej przeglądarce</b>. Chatbot nie wysyła ich na żaden serwer.</li>
-        <li data-tryb="serwer" hidden>Twoja wiadomość jest wysyłana do serwera chatbota (Netlify Functions) <b>wyłącznie po to, żeby przygotować odpowiedź</b>. Serwer <b>nie zapisuje treści wiadomości</b>. Jeśli serwer nie odpowie, bot działa dalej w Twojej przeglądarce. <span class="ph">[DO UZUPEŁNIENIA: region serwera funkcji (domyślnie USA) i podstawa przekazania danych poza EOG]</span></li>
+        <li data-tryb="serwer" hidden>Twoja wiadomość jest wysyłana do serwera chatbota (Netlify Functions) <b>wyłącznie po to, żeby przygotować odpowiedź</b>. Serwer <b>nie zapisuje treści wiadomości</b>. Jeśli serwer nie odpowie, bot działa dalej w Twojej przeglądarce.</li>
+        <li data-tryb="serwer" hidden>Większość pytań (poza nagłymi wypadkami i regulaminem) serwer przekazuje razem z kilkoma poprzednimi wiadomościami z tej rozmowy do <b>Google (Gemini API)</b>, który przygotowuje odpowiedź. Korzystamy z bezpłatnego planu Gemini API – w nim <b>Google może wykorzystywać treść zapytań do ulepszania swoich usług</b>, a dane mogą być przetwarzane poza Europejskim Obszarem Gospodarczym (m.in. w USA). Dlatego tym bardziej nie wpisuj w czacie danych osobowych.</li>
         <li>Nie zapisujemy rozmowy na Twoim urządzeniu (brak plików cookies i pamięci przeglądarki). Po odświeżeniu lub zamknięciu strony rozmowa znika.</li>
         <li>Strona nie korzysta z zewnętrznych czcionek, skryptów analitycznych ani reklamowych.</li>
         <li id="analyticsOff">Ta wersja nie wysyła żadnych statystyk.</li>
-        <li id="analyticsOn" hidden>Organizatorzy zbierają anonimowe statystyki: temat pytania, słowa kluczowe ze słownika bota i ocenę 👍/👎 – <b>bez treści wiadomości</b> i bez identyfikatorów. Cel: poprawa asystenta. Podstawa prawna: <span class="ph">[DO UZUPEŁNIENIA, np. art. 6 ust. 1 lit. f RODO]</span>.</li>
-        <li>Serwer, na którym działa strona, może zapisywać techniczne logi (np. adres IP, czas wejścia): <span class="ph">[DO UZUPEŁNIENIA: dostawca hostingu, np. GitHub Pages lub Netlify, okres przechowywania, przekazywanie danych poza EOG]</span>.</li>
+        <li id="analyticsOn" hidden>Zbieramy anonimowe statystyki: temat pytania, słowa kluczowe ze słownika bota, ocenę 👍/👎 i to, czy odpowiedział model, czy reguły – <b>bez treści wiadomości</b> i bez identyfikatorów. Cel: ocena i poprawa chatbota.</li>
+        <li>Stronę i serwer chatbota udostępnia <b>Netlify</b>, który – jak każdy hosting – zapisuje techniczne logi (np. adres IP, czas żądania) zgodnie ze swoją polityką prywatności; dane mogą być przetwarzane poza EOG.</li>
       </ul>
       <h3>Prosimy</h3>
       <p>Nie wpisuj w czacie danych osobowych (nazwiska, numeru telefonu, PESEL, numeru biletu) ani informacji o zdrowiu. Chatbot ich nie potrzebuje.</p>
@@ -238,22 +240,28 @@ dialog::backdrop{background:rgba(30,11,46,.5)}
         <li>Nie wpisuj treści bezprawnych, obraźliwych ani prób wyłudzenia informacji. Chatbot nie odpowie agresją, a przy powtarzających się zaczepkach poda kontakt do organizatorów.</li>
         <li>Chatbot nie potwierdza informacji, których organizator oficjalnie nie ogłosił (np. nieujawnionych artystów).</li>
         <li>Sprawy wymagające decyzji człowieka (reklamacje, zwroty, wyjątki od regulaminu) chatbot przekazuje organizatorom.</li>
-        <li>Logo Juwenaliów Lublin należy do organizatorów (Samorząd Studencki Politechniki Lubelskiej) i jest użyte za ich wiedzą <span class="ph">[DO POTWIERDZENIA: zgoda na użycie logo]</span>. Pozostałe grafiki są autorskie.</li>
+        <li>Logo Juwenaliów Lublin należy do organizatorów (Samorząd Studencki Politechniki Lubelskiej) i jest użyte wyłącznie w tym prototypie na zajęcia. Pozostałe grafiki są autorskie.</li>
       </ul>
       <p class="note">Organizator może zmieniać te zasady. Aktualna wersja jest zawsze dostępna w tym oknie.</p>
     </section>
     <section data-sec="a11y" role="tabpanel" hidden>
-      <h3>Deklaracja dostępności (szablon do uzupełnienia)</h3>
-      <p><span class="ph">[Nazwa podmiotu]</span> zobowiązuje się zapewnić dostępność cyfrową chatbota „Juwenaliowy przyjaciel” zgodnie z ustawą z dnia 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych.</p>
+      <h3>Deklaracja dostępności</h3>
+      <p>Zespół projektowy Foki (Politechnika Lubelska) zobowiązuje się zapewnić dostępność cyfrową chatbota „Juwenaliowy przyjaciel” zgodnie z ustawą z dnia 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych.</p>
       <ul>
-        <li>Data publikacji: <span data-kb="meta.dataPublikacji" class="ph"></span>. Data ostatniej aktualizacji: <span data-kb="meta.aktualizacjaDanych"></span>.</li>
-        <li>Status: <b>częściowo zgodna</b> z załącznikiem do ustawy (WCAG 2.1 AA) – <span class="ph">[DO POTWIERDZENIA po audycie]</span>.</li>
-        <li>Zapewnione: obsługa klawiaturą, etykiety pól, ogłaszanie nowych wiadomości czytnikom ekranu, tekstowa wersja mapy, kontrast tekstu i ograniczenie animacji zgodnie z ustawieniami systemu.</li>
-        <li>Treści niedostępne: <span class="ph">[DO UZUPEŁNIENIA, np. mapa graficzna jest uproszczona – pełny opis dostępny w wersji tekstowej]</span>.</li>
-        <li>Deklarację sporządzono na podstawie samooceny <span class="ph">[data]</span>.</li>
+        <li>Data publikacji: <span data-kb="meta.dataPublikacji"></span>. Data ostatniej aktualizacji deklaracji: <span data-kb="meta.aktualizacjaDeklaracji"></span>.</li>
+        <li>Status: <b>częściowo zgodna</b> z załącznikiem do ustawy (WCAG 2.1 AA) z powodu niezgodności wymienionych niżej.</li>
+        <li>Zapewnione: obsługa klawiaturą z widocznym fokusem, link „Przejdź do pola wiadomości”, etykiety wszystkich pól i przycisków, opisy alternatywne obrazów, ogłaszanie nowych wiadomości czytnikom ekranu, tekstowa wersja mapy, kontrast tekstu co najmniej 4,5:1, język strony oznaczony jako polski, ograniczenie animacji zgodnie z ustawieniami systemu.</li>
+        <li>Treści niedostępne lub częściowo dostępne:
+          <ul>
+            <li>mapa terenu jest uproszczonym rysunkiem – pełny opis jest w wersji tekstowej (link „Mapa terenu (wersja tekstowa)” i odpowiedź na pytanie o mapę),</li>
+            <li>odpowiedzi przygotowane przez model AI mogą mieć różną długość i budowę; ich zgodność z WCAG sprawdzamy na bieżąco,</li>
+            <li>strona nie była testowana przez użytkowników czytników ekranu ani audytorów zewnętrznych.</li>
+          </ul>
+        </li>
+        <li>Deklarację sporządzono na podstawie samooceny zespołu z dnia <span data-kb="meta.dataSamooceny"></span> (automatyczne sprawdzenie kontrastu, etykiet i opisów alternatywnych oraz test obsługi klawiaturą).</li>
       </ul>
       <h3>Informacje zwrotne i kontakt</h3>
-      <p>Koordynator do spraw dostępności: <span data-kb="meta.koordynatorDostepnosci" class="ph"></span>.</p>
+      <p>Koordynator do spraw dostępności: <span data-kb="meta.koordynatorDostepnosci"></span>, kontakt: <span data-kb="meta.kontaktZespolu">przez prowadzącą zajęcia</span>. Tą samą drogą można zgłaszać problemy z dostępnością i prosić o informacje w formie alternatywnej.</p>
       <h3>Procedura wnioskowo-skargowa</h3>
       <p>Każdy ma prawo zażądać zapewnienia dostępności cyfrowej strony lub jej elementu albo zapewnienia dostępu alternatywnego. Żądanie powinno zawierać dane osoby zgłaszającej, wskazanie strony lub elementu oraz sposób kontaktu. Podmiot publiczny realizuje żądanie niezwłocznie, nie później niż w ciągu 7 dni; jeśli to niemożliwe, informuje o terminie (nie dłuższym niż 2 miesiące). Po odmowie można złożyć skargę, a następnie wniosek do Rzecznika Praw Obywatelskich.</p>
     </section>
@@ -263,6 +271,7 @@ dialog::backdrop{background:rgba(30,11,46,.5)}
 <!-- ===== Panel organizatora (US_027, US_021) ===== -->
 <dialog id="panel" aria-labelledby="panelTitle">
   <div class="dlg-head"><h2 id="panelTitle">Panel organizatora (wersja demonstracyjna)</h2><button type="button" data-close>Zamknij</button></div>
+  <p class="note" style="margin:0 18px"><a href="porownanie.html" target="_blank" rel="noopener">Porównanie promptów A/B i testy bezpieczeństwa (narzędzie zespołu, wymaga klucza)</a></p>
   <div class="dlg-body" id="panelBody"></div>
 </dialog>
 

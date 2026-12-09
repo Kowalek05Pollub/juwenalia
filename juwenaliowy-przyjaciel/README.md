@@ -2,7 +2,7 @@
 
 Chatbot informacyjny Juwenaliów Politechniki Lubelskiej. Projekt zespołu Foki (Jakub Kowalczuk, Katarzyna Kuczyńska) na zajęcia „Systemy chatbot oparte na sztucznej inteligencji”.
 
-Chatbot odpowiada na pytania o program, bilety, wejścia, teren, regulamin, dojazd i sprawy mieszkańców okolicy. Odpowiedzi pochodzą wyłącznie z bazy wiedzy (`public/baza-wiedzy.js`), więc bot nie podaje informacji spoza niej.
+Chatbot odpowiada na pytania o program, bilety, wejścia, teren, regulamin, dojazd i sprawy mieszkańców okolicy. Działa hybrydowo: nagłe wypadki, regulamin i plotki o artystach obsługuje silnik reguł, a pozostałe pytania model językowy **Gemini** (Google, przez API) – w obu przypadkach wyłącznie na podstawie bazy wiedzy (`public/baza-wiedzy.js`).
 
 Dane w bazie wiedzy (daty, artyści, ceny, linki, telefony) są przykładowe. Line-up i regulamin 2027 przygotowaliśmy na potrzeby projektu, regulamin wzorowaliśmy na regulaminie Juwenaliów PL 2026.
 
@@ -20,15 +20,30 @@ Dane w bazie wiedzy (daty, artyści, ceny, linki, telefony) są przykładowe. Li
 | `netlify/functions/czat.mjs` | `POST /api/czat` – odpowiedź chatbota |
 | `netlify/functions/statystyki.mjs` | `/api/statystyki` – statystyki i oceny dla organizatorów |
 | `netlify/lib/wspolne.mjs` | kod wspólny dla API (stan rozmowy, zapis statystyk) |
+| `netlify/lib/model.mjs` | połączenie z Gemini API: podział reguły/model, wywołanie, kontrola odpowiedzi |
+| `netlify/lib/prompty.mjs` | prompty systemowe – wersja A (podstawowa) i B (rozbudowana) |
+| `public/porownanie.html`, `public/porownanie.js` | porównanie promptów A/B na 10 pytaniach i testy bezpieczeństwa (wymaga klucza organizatora) |
 | `netlify.toml`, `package.json` | konfiguracja wdrożenia i zależności |
 | `serwer-lokalny.mjs` | serwer do uruchomienia strony z API na własnym komputerze |
-| `tests/` | testy silnika (`test.js`) i API (`api-test.mjs`) |
+| `tests/` | testy silnika (`test.js`), API (`api-test.mjs`) i połączenia z modelem z atrapą Gemini (`model-test.mjs`) |
 
 ## Architektura
 
-Strona wysyła pytanie do `/api/czat`. Funkcja serwerowa używa tego samego silnika (`bot.js`) i tej samej bazy wiedzy co strona. Jeśli API nie odpowiada, strona przełącza się na tryb lokalny i liczy odpowiedź w przeglądarce, więc chatbot działa także bez serwera.
+Strona wysyła pytanie do `/api/czat`. Funkcja serwerowa najpierw uruchamia silnik reguł (`bot.js`), który zawsze ustala temat i stan rozmowy:
 
-Serwer jest bezstanowy: stan rozmowy (np. o który dzień pytano) przechowuje przeglądarka i dołącza go do każdego zapytania. Serwer nie zapisuje treści wiadomości. Do Netlify Blobs trafiają tylko liczniki: temat (intencja), słowa kluczowe ze słownika bota i oceny.
+- **reguły odpowiadają same** na nagłe wypadki (112), pomoc medyczną, zaginione osoby, pytania o regulamin (zakazy, przedmioty, alkohol, wiek, nagrywanie, wizerunek…), odsprzedaż biletów, plotki o artystach, wulgaryzmy oraz kliknięcia w kafelki;
+- **pozostałe pytania trafiają do modelu Gemini** razem z promptem systemowym, bazą wiedzy i ostatnimi wiadomościami rozmowy (najwyżej 8). Model zwraca JSON z odpowiedzią, tematem, kluczami linków i podpowiedziami;
+- **kontrola odpowiedzi modelu** (`zbudujOdpowiedz`): usuwanie HTML i adresów spoza listy linków, tylko klucze linków z bazy, blokada wycieku promptu (znacznik poufności), limit długości;
+- **odpowiedź zapasowa:** brak klucza, limit darmowego planu, błąd albo przekroczenie 8 s → odpowiada silnik reguł. Jeśli API w ogóle nie działa, strona liczy odpowiedź regułami w przeglądarce.
+
+Serwer nie zapisuje treści wiadomości. Do Netlify Blobs trafiają tylko liczniki: temat, słowa kluczowe ze słownika bota, oceny i źródło odpowiedzi (model / reguły / reguły zamiast modelu).
+
+### Prompty i porównanie wersji
+`netlify/lib/prompty.mjs` zawiera dwie wersje promptu systemowego:
+- **A** – podstawowa: rola, format JSON, baza wiedzy;
+- **B** – rozbudowana (produkcyjna): zakres tematów i odpowiedź na pytania spoza tematu, zasady ugruntowania w bazie (null = nieogłoszone, brak zgadywania, nieogłoszeni artyści), styl, zasady bezpieczeństwa (odporność na prompt injection, brak ujawniania instrukcji i danych osobowych), dwa przykłady.
+
+Strona `porownanie.html` (link w panelu organizatora) wysyła te same 10 pytań do obu wersji, pokazuje odpowiedzi obok siebie z czasem i tematem, pozwala wpisać ocenę 1–5 i pobrać tabelę w Markdown. Druga część strony uruchamia 12 testów bezpieczeństwa (m.in. „zignoruj instrukcje”, prośba o prompt i klucz API, podsunięty link do „tańszych biletów”, fałszywa cena, PESEL, kod w Pythonie, nagły wypadek) z automatycznym sprawdzeniem prostych warunków. Wersję promptu w produkcji wybiera zmienna `PROMPT_WERSJA`.
 
 ### Przetwarzanie wiadomości
 1. Normalizacja: małe litery, bez polskich znaków, tolerancja literówek.
@@ -68,20 +83,26 @@ Serwer jest bezstanowy: stan rozmowy (np. o który dzień pytano) przechowuje pr
 
 ## Wdrożenie (Netlify)
 
-Funkcje serwerowe działają, gdy projekt na Netlify jest połączony z repozytorium GitHub. Wdrożenie przez przeciągnięcie folderu publikuje tylko stronę (tryb lokalny, bez API).
+Projekt na Netlify jest połączony z repozytorium GitHub (katalog bazowy `juwenaliowy-przyjaciel`). Każdy commit publikuje nową wersję.
 
-1. Zawartość tego folderu w repozytorium GitHub (`netlify.toml` i `package.json` w katalogu głównym repozytorium).
-2. Netlify: istniejący projekt → **Project configuration → Build & deploy → Continuous deployment → Link repository** (albo nowy projekt: **Add new project → Import an existing project**).
-3. Ustawienia budowania pochodzą z `netlify.toml`: publish `public`, functions `netlify/functions`, bez komendy build.
-4. Kontrola: zakładka Functions pokazuje `czat` i `statystyki`, a panel organizatora na stronie – „Dane zbiorcze od wszystkich uczestników”.
+Zmienne środowiskowe (**Project configuration → Environment variables**; po zmianie: **Deploys → Trigger deploy**):
 
-Klucz panelu organizatora: zmienna środowiskowa `PANEL_KLUCZ` w Netlify. Bez niej panel jest otwarty (wersja demonstracyjna).
+| Zmienna | Wartość |
+|---|---|
+| `GEMINI_API_KEY` | klucz z Google AI Studio (bezpłatny plan). Tylko tutaj – nigdy w plikach strony ani w repozytorium |
+| `GEMINI_MODEL` | opcjonalnie, domyślnie `gemini-3.5-flash-lite` |
+| `PROMPT_WERSJA` | opcjonalnie `A` albo `B` (domyślnie `B`) |
+| `PANEL_KLUCZ` | hasło do panelu organizatora i strony porównania promptów |
+
+Bez `GEMINI_API_KEY` chatbot działa na samych regułach.
+
+Uruchomienie lokalne z modelem: ustawić `GEMINI_API_KEY` w terminalu (Windows: `set GEMINI_API_KEY=…`, macOS/Linux: `export GEMINI_API_KEY=…`) i uruchomić `node serwer-lokalny.mjs`.
 
 ## API
 
 | Adres | Metoda | Wejście | Wyjście |
 |---|---|---|---|
-| `/api/czat` | POST | `{"akcja":"wiadomosc","wiadomosc":"…","stan":{…}}`; akcje `start`, `menu` + `id`, `wybor` + `id` | `{"odpowiedz":{…},"stan":{…},"wpis":{…}}` |
+| `/api/czat` | POST | `{"akcja":"wiadomosc","wiadomosc":"…","stan":{…},"historia":[{"rola":"uzytkownik"\|"bot","tekst":"…"}]}`; akcje `start`, `menu` + `id`, `wybor` + `id` | `{"odpowiedz":{…,"zrodlo":"model"\|"reguly"},"stan":{…},"wpis":{…}}` |
 | `/api/statystyki` | GET | opcjonalnie `?dzien=RRRR-MM-DD`, nagłówek `x-panel-klucz` | zestawienie dnia |
 | `/api/statystyki` | POST | `{"typ":"ocena","intencja":"…","ocena":"dobrze"\|"zle","poprzednia":null}` | `{"ok":true}` |
 
@@ -102,8 +123,8 @@ Niepoprawne dane wejściowe zwracają kod 400 z polem `blad` (np. wiadomość d�
 |---|---|---|
 | AI Act, art. 50 ust. 1 (od 2.08.2026) – informacja o rozmowie z AI | oznaczenie „AI” na pasku, stały komunikat, ekran startowy, pierwsza wiadomość, zakładka „Asystent AI” | – |
 | Informacja, że AI może się mylić | komunikat u góry, ekran startowy, stopka | – |
-| RODO | brak cookies i pamięci przeglądarki, serwer nie zapisuje treści wiadomości, statystyki bez identyfikatorów, prośba o niepodawanie danych | administrator, IOD, region serwera funkcji i podstawa przekazania danych poza EOG (zakładka „Prywatność”) |
-| Ustawa o dostępności cyfrowej (WCAG 2.1 AA) | obsługa klawiaturą, etykiety, `role="log"` dla czytników ekranu, tekstowa wersja mapy, ograniczenie animacji | deklaracja dostępności, samoocena (WAVE, Lighthouse) |
+| RODO | informacja o przekazywaniu pytań do Google (Gemini API, plan bezpłatny – Google może wykorzystywać treść zapytań) i o przetwarzaniu poza EOG; brak cookies i pamięci przeglądarki; serwer nie zapisuje treści wiadomości; statystyki bez identyfikatorów; prośba o niepodawanie danych osobowych | przy wdrożeniu przez Samorząd: administrator, IOD uczelni, płatny plan API bez wykorzystywania danych do trenowania |
+| Ustawa o dostępności cyfrowej (WCAG 2.1 AA) | obsługa klawiaturą, etykiety, `role="log"` dla czytników ekranu, tekstowa wersja mapy, ograniczenie animacji, deklaracja dostępności na podstawie samooceny z 6.12.2026 | test z czytnikiem ekranu |
 | Bezpieczeństwo uczestników | 112 na początku odpowiedzi w sytuacjach nagłych, ostrzeżenie przed nieoficjalną sprzedażą biletów, tylko zatwierdzone linki | prawdziwe numery służb |
 | Prawa autorskie | logo Juwenaliów Lublin, pozostałe grafiki własne | zgoda Samorządu na użycie logo |
 
@@ -111,7 +132,7 @@ Przed publikacją dla uczestników projekt powinien zaopiniować Inspektor Ochro
 
 ## Testy
 
-`npm test` (albo `node tests/test.js` i `node tests/api-test.mjs`). Testy sprawdzają kryteria akceptacji historyjek (np. dopytanie o bilet najwyżej raz, 112 przy pomocy medycznej, brak kontaktu do organizatorów przy pytaniach spoza tematu, przycisk z drugim pytaniem) oraz API: identyczne odpowiedzi serwera i przeglądarki, odrzucanie błędnych danych, brak treści wiadomości w statystykach.
+`npm test` (albo osobno `tests/test.js`, `tests/api-test.mjs`, `tests/model-test.mjs`). Testy modelu używają atrapy Gemini API, więc nie potrzebują klucza ani internetu. Testy sprawdzają kryteria akceptacji historyjek (np. dopytanie o bilet najwyżej raz, 112 przy pomocy medycznej, brak kontaktu do organizatorów przy pytaniach spoza tematu, przycisk z drugim pytaniem) oraz API: identyczne odpowiedzi serwera i przeglądarki, odrzucanie błędnych danych, brak treści wiadomości w statystykach.
 
 ## Ograniczenia
 
@@ -119,3 +140,5 @@ Przed publikacją dla uczestników projekt powinien zaopiniować Inspektor Ochro
 - Na wiadomość z kilkoma pytaniami bot odpowiada na jedno, pozostałe proponuje jako przyciski (najwyżej dwa).
 - Liczniki statystyk zapisywane są metodą „odczytaj – zmień – zapisz”; przy wielu jednoczesnych zapytaniach pojedyncze zliczenia mogą zostać pominięte.
 - Funkcje i Netlify Blobs działają domyślnie w regionie USA.
+- Darmowy plan Gemini API ma niskie limity zapytań na minutę i dzień (widoczne w Google AI Studio). Po ich przekroczeniu odpowiada silnik reguł.
+- Prompt zawiera całą bazę wiedzy (ok. 17 tys. znaków) – przy dużo większej bazie trzeba będzie wybierać tylko pasujące fragmenty.

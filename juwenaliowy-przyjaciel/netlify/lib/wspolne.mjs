@@ -71,10 +71,10 @@ export function czasPL(d = new Date()) {
 }
 
 const POMIJANE = /^(menu_|powitanie_start|pusta)/;
-export const NIEROZPOZNANE = /fallback|przekazanie/;
+export const NIEROZPOZNANE = /fallback|przekazanie|nie_wiem/;
 
 function pustyDzien(dzien) {
-  return { dzien, pytania: 0, nierozpoznane: 0, intencje: {}, slowa: {}, oceny: { dobrze: 0, zle: 0 }, ocenyIntencji: {} };
+  return { dzien, pytania: 0, nierozpoznane: 0, intencje: {}, zrodla: {}, slowa: {}, oceny: { dobrze: 0, zle: 0 }, ocenyIntencji: {} };
 }
 async function zmienDzien(d, fn) {
   const s = await sklep(), klucz = 'dzien-' + d;
@@ -92,6 +92,7 @@ export async function zapiszOdpowiedz(wpis, teraz = new Date()) {
     doc.pytania++;
     if (NIEROZPOZNANE.test(wpis.intent)) doc.nierozpoznane++;
     plus(doc.intencje, wpis.intent);
+    plus(doc.zrodla || (doc.zrodla = {}), wpis.zrodlo || 'reguly');
     const b = doc.slowa[kubelek] || (doc.slowa[kubelek] = {});
     (wpis.kws || []).slice(0, 10).forEach(k => plus(b, String(k).slice(0, 40)));
   });
@@ -124,6 +125,7 @@ export async function zestawienie(dzien, teraz = new Date()) {
     nierozpoznane: doc.nierozpoznane,
     rozwiazane: doc.pytania ? Math.round((1 - doc.nierozpoznane / doc.pytania) * 100) : 0,
     intencje: top(doc.intencje),
+    zrodla: doc.zrodla || {},
     slowaOstatniaGodzina: top(slowa),
     oceny: doc.oceny,
     ocenyIntencji: doc.ocenyIntencji

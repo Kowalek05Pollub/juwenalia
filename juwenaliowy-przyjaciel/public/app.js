@@ -31,12 +31,14 @@
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms || 6000);
     try { return await fetch(API + path, Object.assign({ signal: ctl.signal }, opts)); } finally { clearTimeout(timer); }
   }
+  let history = [];                                       // ostatnie wiadomości dla modelu (tylko w pamięci karty)
+  function remember(rola, tekst) { if (tekst) { history.push({ rola, tekst: String(tekst).slice(0, 600) }); history = history.slice(-8); } }
   function botState() { const s = {}; Object.keys(bot.state).forEach(k => { if (k !== 'log') s[k] = bot.state[k]; }); return s; }
   // payload: {akcja, wiadomosc?, id?}; local: ta sama odpowiedź policzona w przeglądarce
   async function ask(payload, local) {
     if (apiOn && payload) {
       try {
-        const r = await apiFetch('/czat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ stan: botState() }, payload)) });
+        const r = await apiFetch('/czat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ stan: botState(), historia: payload.akcja === 'wiadomosc' ? history : [] }, payload)) }, 15000);
         if (r.status === 400) { const d = await r.json().catch(() => ({})); return { intent: 'blad', text: d.blad || 'Nie udało się przetworzyć wiadomości.', chips: [] }; }
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const d = await r.json();
@@ -188,7 +190,11 @@
     log.append(t); scroll();
     const minDelay = new Promise(r => setTimeout(r, reduce ? 50 : 380 + Math.random() * 300));
     const answer = ask(payload, fn).catch(e => { console.error(e); return { intent: 'blad', text: 'Ups, coś poszło nie tak po mojej stronie. Spróbuj zapytać inaczej albo napisz do organizatorów: ' + kb.kontakt.email, chips: [] }; });
-    Promise.all([answer, minDelay]).then(([res]) => { t.remove(); if (myGen !== gen) return; addBot(res); busy = false; });
+    Promise.all([answer, minDelay]).then(([res]) => {
+      t.remove(); if (myGen !== gen) return;
+      if (payload && payload.akcja === 'wiadomosc') { remember('uzytkownik', payload.wiadomosc); remember('bot', res.text); }
+      addBot(res); busy = false;
+    });
   }
   function onChip(c) {
     if (!started || busy) return;
@@ -209,7 +215,7 @@
   });
   $('#btnNew').addEventListener('click', () => {
     if (streaming) streaming.finish();
-    gen++; bot.reset(); feedback.clear(); log.innerHTML = startCardHTML; started = false; busy = false;
+    gen++; history = []; bot.reset(); feedback.clear(); log.innerHTML = startCardHTML; started = false; busy = false;
     input.disabled = true; sendBtn.disabled = true; input.value = ''; input.placeholder = 'Najpierw kliknij „Rozpocznij”';
     const b = $('#startBtn'); if (b) b.focus();
   });
@@ -253,6 +259,7 @@
       ${d.pytania ? `
       <div class="stats"><div class="stat"><b>${d.pytania}</b><span>pytań</span></div><div class="stat"><b>${d.rozwiazane}%</b><span>rozwiązanych przez bota</span></div><div class="stat"><b>${d.nierozpoznane}</b><span>przekazanych / niezrozumianych</span></div><div class="stat"><b>${d.oceny.dobrze} / ${d.oceny.zle}</b><span>ocen 👍 / 👎</span></div></div>
       <h3>10 najczęstszych słów kluczowych (ostatnia godzina)</h3>${d.slowaOstatniaGodzina.length ? bars(d.slowaOstatniaGodzina) : '<p>Brak słów kluczowych w ostatniej godzinie.</p>'}
+      <h3>Kto odpowiadał</h3><p>Model AI (Gemini): <b>${(d.zrodla || {}).model || 0}</b> · reguły: <b>${(d.zrodla || {}).reguly || 0}</b> · reguły zamiast modelu (limit lub błąd API): <b>${(d.zrodla || {}).reguly_awaria || 0}</b></p>
       <h3>Najczęstsze tematy (intencje)</h3>${bars(d.intencje)}
       <h3>Oceny według tematów</h3>${oi.length ? '<ul>' + oi.map(([k, v]) => `<li><b>${esc(k)}</b>: 👍 ${v.dobrze} / 👎 ${v.zle}</li>`).join('') + '</ul>' : '<p>Brak ocen.</p>'}
       <p><button type="button" class="btn ghost" id="exportBtn">Pobierz statystyki (JSON)</button></p>`
@@ -270,7 +277,7 @@
     const hourAgo = Date.now() - 3600e3, recent = L.filter(x => Date.parse(x.t) >= hourAgo);
     const count = arr => { const m = {}; arr.forEach(k => { m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
     const words = count(recent.flatMap(x => x.kws || [])).slice(0, 10), intents = count(L.map(x => x.intent)).slice(0, 10);
-    const fails = L.filter(x => /fallback|przekazanie/.test(x.intent)).length, fb = [...feedback.values()];
+    const fails = L.filter(x => /fallback|przekazanie|nie_wiem/.test(x.intent)).length, fb = [...feedback.values()];
     const bars = (rows) => { const max = rows.length ? rows[0][1] : 1; return '<div class="bars">' + rows.map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><i style="width:${Math.max(6, v / max * 100)}%"></i><b>${v}</b></div>`).join('') + '</div>'; };
     $('#panelBody').innerHTML = `
       ${warn ? `<p class="note" role="status">${esc(warn)}</p>` : ''}

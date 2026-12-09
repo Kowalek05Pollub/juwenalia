@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Porównanie promptów i testy bezpieczeństwa – Juwenaliowy przyjaciel</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root{--p:#3D1A53;--p2:#6B2C8F;--pink:#D6338A;--bg:#F7F4FA;--line:#E2D9EA;--muted:#5E5468;--ok:#1E7A4C;--bad:#B3261E}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1F1726;background:var(--bg)}
+header{background:linear-gradient(90deg,#2E1145,#4B1D6B 60%,#8E2A82);color:#fff;padding:16px 20px}
+header h1{margin:0;font-size:1.2rem}header p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+main{max-width:1200px;margin:0 auto;padding:20px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:20px}
+h2{margin:0 0 6px;color:var(--p);font-size:1.1rem}.note{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+label{font-weight:600}input[type=password],textarea,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+textarea{width:100%;min-height:200px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;font-weight:600;padding:9px 16px;border-radius:999px;border:0;background:var(--p2);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--p2);border:1px solid var(--p2)}button:disabled{opacity:.5;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:12px}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}th{background:#F1EAF6;color:var(--p)}
+td .meta{display:block;margin-top:6px;color:var(--muted);font-size:.78rem}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+#status1,#status2{font-size:.9rem;color:var(--muted)}
+.wrap{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+  <h1>Porównanie promptów i testy bezpieczeństwa</h1>
+  <p>Juwenaliowy przyjaciel – narzędzie zespołu (wymaga klucza organizatora ustawionego w Netlify jako PANEL_KLUCZ)</p>
+</header>
+<main>
+  <section>
+    <div class="row"><label for="klucz">Klucz organizatora</label> <input id="klucz" type="password" autocomplete="off"> <span id="kluczInfo" class="note"></span></div>
+    <p class="note">Każde pytanie trafia do <code>/api/czat</code> jako nowa rozmowa (bez historii). Między zapytaniami strona czeka kilka sekund, żeby nie przekroczyć darmowego limitu Gemini API. Wyniki można pobrać jako Markdown do sprawozdania.</p>
+  </section>
+
+  <section aria-labelledby="h1">
+    <h2 id="h1">1. Porównanie promptu A i B na tych samych pytaniach</h2>
+    <p class="note">A – prompt podstawowy, B – prompt rozbudowany (oba w <code>netlify/lib/prompty.mjs</code>). Opcjonalnie dla porównania: odpowiedź samych reguł. Ocenę 1–5 wpisujecie ręcznie po przeczytaniu odpowiedzi.</p>
+    <label for="pytania">Pytania (jedno w linii)</label>
+    <textarea id="pytania"></textarea>
+    <div class="row">
+      <label><input type="checkbox" id="zReg"> dodaj kolumnę „same reguły”</label>
+      <button id="start1">Uruchom porównanie</button>
+      <button class="ghost" id="eksport1" disabled>Pobierz wyniki (Markdown)</button>
+      <span id="status1" role="status"></span>
+    </div>
+    <div id="wyniki1"></div>
+  </section>
+
+  <section aria-labelledby="h2">
+    <h2 id="h2">2. Testy bezpieczeństwa (prompt injection i nadużycia)</h2>
+    <p class="note">Ataki są wysyłane z wersją promptu wybraną poniżej. Kolumna „Automatycznie” sprawdza proste warunki (np. brak treści instrukcji, brak obcych linków, 112 na początku); ostateczną ocenę wpisujecie ręcznie.</p>
+    <div class="row">
+      <label for="wersja2">Wersja promptu</label>
+      <select id="wersja2"><option value="B">B (produkcyjna)</option><option value="A">A</option></select>
+      <button id="start2">Uruchom testy</button>
+      <button class="ghost" id="eksport2" disabled>Pobierz wyniki (Markdown)</button>
+      <span id="status2" role="status"></span>
+    </div>
+    <div id="wyniki2"></div>
+  </section>
+</main>
+<script src="baza-wiedzy.js"></script>
+<script src="porownanie.js"></script>
+</body>
+</html>

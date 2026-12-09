@@ -4,7 +4,7 @@
   "private": true,
   "description": "Chatbot Juwenaliów Politechniki Lubelskiej – zespół Foki",
   "scripts": {
-    "test": "node tests/test.js && node tests/api-test.mjs"
+    "test": "node tests/test.js && node tests/api-test.mjs && node tests/model-test.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "latest"
